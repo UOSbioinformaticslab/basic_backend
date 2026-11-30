@@ -9,7 +9,7 @@ from datetime import datetime
 # Standard Absolute Imports
 
 from dependencies import get_current_user, get_current_admin_user
-import database, schemas, models, crud
+import database, schemas, models, crud, dependencies
 router = APIRouter(prefix="/datasets", tags=["datasets"])
 
 def build_dataset_response(db_dataset: models.Dataset, use_draft: bool = False) -> dict:

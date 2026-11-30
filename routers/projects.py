@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from typing import List
 from sqlalchemy.orm import Session, selectinload
 from dependencies import get_current_user
-import database, schemas, models, crud
+import database, schemas, models, crud, dependencies
 
 router = APIRouter(prefix="/projects", tags=["projects"])
 
