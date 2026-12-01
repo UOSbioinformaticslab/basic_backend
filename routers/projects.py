@@ -62,6 +62,8 @@ def update_project(
     # exclude_unset=True ensures we only update fields that were actually sent in the payload
     update_data = project_in.dict(exclude_unset=True) if hasattr(project_in, 'dict') else project_in.model_dump(exclude_unset=True)
     dataset_ids = update_data.pop("dataset_ids", None)
+    tool_ids = update_data.pop("tool_ids", None)
+    publication_ids = update_data.pop("publication_ids", None)
     if current_user and current_user.id:
         update_data["user_id"] = current_user.id
 
@@ -74,6 +76,16 @@ def update_project(
             db.query(models.ProjectDataset).filter(models.ProjectDataset.project_id == db_project.id).delete()
             for did in dataset_ids:
                 db.add(models.ProjectDataset(project_id=db_project.id, dataset_id=did))
+
+        if tool_ids is not None:
+            db.query(models.ToolHasProject).filter(models.ToolHasProject.project_id == db_project.id).delete()
+            for tid in tool_ids:
+                db.add(models.ToolHasProject(tool_id=tid, project_id=db_project.id))
+
+        if publication_ids is not None:
+            db.query(models.PublicationHasProject).filter(models.PublicationHasProject.project_id == db_project.id).delete()
+            for pub_id in publication_ids:
+                db.add(models.PublicationHasProject(publication_id=pub_id, project_id=db_project.id))
 
         db.commit()
         db_project = db.query(models.Project).options(

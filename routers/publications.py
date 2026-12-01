@@ -58,7 +58,7 @@ def delete_publication(
         )
 
 
-def check_is_team_admin(db: Session, user_id: int, team_id: int) -> bool:
+def check_is_team_member(db: Session, user_id: int, team_id: int) -> bool:
     if not user_id or not team_id:
         return False
     if check_sandbox_team(db, team_id):
@@ -70,7 +70,7 @@ def check_is_team_admin(db: Session, user_id: int, team_id: int) -> bool:
         models.user_teams.c.user_id == user_id,
         models.user_teams.c.team_id == team_id
     ).first()
-    return bool(link and link.is_team_admin)
+    return bool(link)
 
 
 @router.post("/", response_model=schemas.Publication)
@@ -85,10 +85,10 @@ def create_publication(
 
     enforce_non_sandbox(db, pub.team_id, "Creating publications")
 
-    if not check_is_team_admin(db, current_user.id, pub.team_id):
+    if not check_is_team_member(db, current_user.id, pub.team_id):
         raise HTTPException(
             status_code=403,
-            detail="User must be a team admin (is_team_admin) for the active team to post publications."
+            detail="User must be a member of the active team to post publications."
         )
 
     # Auto-detect bioRxiv DOIs if journal_name is missing or unknown
@@ -130,10 +130,10 @@ def update_publication_endpoint(
 
     target_team_id = pub_in.team_id or db_pub.team_id
     enforce_non_sandbox(db, target_team_id, "Updating publications")
-    if not check_is_team_admin(db, current_user.id, target_team_id):
+    if not check_is_team_member(db, current_user.id, target_team_id):
         raise HTTPException(
             status_code=403,
-            detail="User must be a team admin to update this publication."
+            detail="User must be a member of the active team to update this publication."
         )
 
     try:
@@ -146,6 +146,17 @@ def update_publication_endpoint(
             detail=f"Failed to update publication: {str(e)}"
         )
 
+
+
+@router.get("/team/{team_id}", response_model=List[schemas.Publication])
+def read_team_publications(
+        team_id: int,
+        db: Session = Depends(get_db),
+        current_user: models.User = Depends(get_current_user)
+):
+    pubs = db.query(models.Publication).filter(models.Publication.team_id == team_id).all()
+    pubs.sort(key=lambda p: (p.paper_title or "").lower())
+    return pubs
 
 
 @router.get("/{publication_id}", response_model=schemas.Publication)
@@ -189,10 +200,10 @@ def link_publication_to_dataset(
 
     target_team_id = dataset.team_id or pub.team_id
     enforce_non_sandbox(db, target_team_id, "Linking publications")
-    if not check_is_team_admin(db, current_user.id, target_team_id):
+    if not check_is_team_member(db, current_user.id, target_team_id):
         raise HTTPException(
             status_code=403,
-            detail="User must be a team admin (is_team_admin) for the active team."
+            detail="User must be a member of the active team."
         )
 
     if pub.team_id != dataset.team_id:
@@ -238,10 +249,10 @@ def link_publication_to_project(
 
     target_team_id = project.team_id or pub.team_id
     enforce_non_sandbox(db, target_team_id, "Linking publications")
-    if not check_is_team_admin(db, current_user.id, target_team_id):
+    if not check_is_team_member(db, current_user.id, target_team_id):
         raise HTTPException(
             status_code=403,
-            detail="User must be a team admin (is_team_admin) for this project's active team."
+            detail="User must be a member of this project's active team."
         )
 
     if pub.team_id != project.team_id:

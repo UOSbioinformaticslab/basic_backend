@@ -43,6 +43,8 @@ class DatasetBase(BaseModel):
     status: Optional[str] = "DRAFT"
     unpublish: Optional[bool] = False
     project_ids: Optional[List[int]] = None
+    tool_ids: Optional[List[int]] = None
+    publication_ids: Optional[List[int]] = None
 
 
 class DatasetCreate(DatasetBase):
@@ -214,6 +216,8 @@ class ProjectBase(BaseModel):
     metadata_blob: dict
     team_id: Optional[int] = None
     dataset_ids: Optional[List[int]] = None
+    tool_ids: Optional[List[int]] = None
+    publication_ids: Optional[List[int]] = None
 
 
 class ProjectCreate(ProjectBase):

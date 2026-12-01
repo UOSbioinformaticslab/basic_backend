@@ -22,6 +22,8 @@ def create_project(db: Session, project: schemas.ProjectCreate, user_id: int, te
     # Convert schema to dict to allow PID injection if missing
     project_data = project.model_dump()
     dataset_ids = project_data.pop("dataset_ids", None)
+    tool_ids = project_data.pop("tool_ids", None)
+    publication_ids = project_data.pop("publication_ids", None)
 
     # Logic to generate a unique pid (Persistent ID)
     # If the grant stub didn't provide a PID, we generate a CRUK-specific one
@@ -43,7 +45,16 @@ def create_project(db: Session, project: schemas.ProjectCreate, user_id: int, te
     if dataset_ids:
         for did in dataset_ids:
             db.add(models.ProjectDataset(project_id=db_project.id, dataset_id=did))
-        db.commit()
+
+    if tool_ids:
+        for tid in tool_ids:
+            db.add(models.ToolHasProject(tool_id=tid, project_id=db_project.id))
+
+    if publication_ids:
+        for pub_id in publication_ids:
+            db.add(models.PublicationHasProject(publication_id=pub_id, project_id=db_project.id))
+
+    db.commit()
 
     return db.query(models.Project).options(
         selectinload(models.Project.datasets),

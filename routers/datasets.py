@@ -293,7 +293,18 @@ def save_metadata_progress(
         if dataset_in.project_ids is not None:
             for pid in dataset_in.project_ids:
                 db.add(models.ProjectDataset(project_id=pid, dataset_id=db_dataset.id))
-            db.commit()
+
+        # Synchronize linked tools if provided
+        if dataset_in.tool_ids is not None:
+            for tid in dataset_in.tool_ids:
+                db.add(models.ToolHasDataset(tool_id=tid, dataset_id=db_dataset.id))
+
+        # Synchronize linked publications if provided
+        if dataset_in.publication_ids is not None:
+            for pub_id in dataset_in.publication_ids:
+                db.add(models.PublicationHasDataset(publication_id=pub_id, dataset_id=db_dataset.id))
+
+        db.commit()
 
         # Reload with relationships
         db_dataset = db.query(models.Dataset).options(
@@ -366,6 +377,18 @@ def update_metadata_progress(
             db.query(models.ProjectDataset).filter(models.ProjectDataset.dataset_id == db_dataset.id).delete()
             for pid in dataset_in.project_ids:
                 db.add(models.ProjectDataset(project_id=pid, dataset_id=db_dataset.id))
+
+        # Synchronize linked tools if provided
+        if dataset_in.tool_ids is not None:
+            db.query(models.ToolHasDataset).filter(models.ToolHasDataset.dataset_id == db_dataset.id).delete()
+            for tid in dataset_in.tool_ids:
+                db.add(models.ToolHasDataset(tool_id=tid, dataset_id=db_dataset.id))
+
+        # Synchronize linked publications if provided
+        if dataset_in.publication_ids is not None:
+            db.query(models.PublicationHasDataset).filter(models.PublicationHasDataset.dataset_id == db_dataset.id).delete()
+            for pub_id in dataset_in.publication_ids:
+                db.add(models.PublicationHasDataset(publication_id=pub_id, dataset_id=db_dataset.id))
 
         db.commit()
 
@@ -448,6 +471,62 @@ async def unlink_from_project(
     except Exception as e:
         db.rollback()
         raise HTTPException(status_code=500, detail=f"Failed to delete link: {str(e)}")
+
+
+@router.delete("/{dataset_id}/tools/{tool_id}")
+async def unlink_tool_from_dataset(
+        dataset_id: int,
+        tool_id: int,
+        db: Session = Depends(database.get_db),
+        current_user: models.User = Depends(get_current_user)
+):
+    link = db.query(models.ToolHasDataset).filter(
+        models.ToolHasDataset.dataset_id == dataset_id,
+        models.ToolHasDataset.tool_id == tool_id
+    ).first()
+
+    if not link:
+        raise HTTPException(status_code=404, detail="Link between dataset and tool not found")
+
+    db_dataset = crud.get_dataset(db, dataset_id=dataset_id)
+    if db_dataset:
+        dependencies.enforce_non_sandbox(db, db_dataset.team_id, "Unlinking tools")
+
+    try:
+        db.delete(link)
+        db.commit()
+        return {"message": "Tool link successfully deleted"}
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=500, detail=f"Failed to delete tool link: {str(e)}")
+
+
+@router.delete("/{dataset_id}/publications/{publication_id}")
+async def unlink_publication_from_dataset(
+        dataset_id: int,
+        publication_id: int,
+        db: Session = Depends(database.get_db),
+        current_user: models.User = Depends(get_current_user)
+):
+    link = db.query(models.PublicationHasDataset).filter(
+        models.PublicationHasDataset.dataset_id == dataset_id,
+        models.PublicationHasDataset.publication_id == publication_id
+    ).first()
+
+    if not link:
+        raise HTTPException(status_code=404, detail="Link between dataset and publication not found")
+
+    db_dataset = crud.get_dataset(db, dataset_id=dataset_id)
+    if db_dataset:
+        dependencies.enforce_non_sandbox(db, db_dataset.team_id, "Unlinking publications")
+
+    try:
+        db.delete(link)
+        db.commit()
+        return {"message": "Publication link successfully deleted"}
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=500, detail=f"Failed to delete publication link: {str(e)}")
 
 
 @router.delete("/{dataset_id}")

@@ -7,7 +7,7 @@ import database, schemas, models, crud
 
 router = APIRouter(prefix="/tools", tags=["tools"])
 
-def check_is_team_admin(db: Session, user_id: int, team_id: int) -> bool:
+def check_is_team_member(db: Session, user_id: int, team_id: int) -> bool:
     if not user_id or not team_id:
         return False
     if check_sandbox_team(db, team_id):
@@ -19,7 +19,7 @@ def check_is_team_admin(db: Session, user_id: int, team_id: int) -> bool:
         models.user_teams.c.user_id == user_id,
         models.user_teams.c.team_id == team_id
     ).first()
-    return bool(link and link.is_team_admin)
+    return bool(link)
 
 
 @router.post("/", response_model=schemas.ToolResponse)
@@ -36,10 +36,10 @@ def create_tool(
 
     enforce_non_sandbox(db, tool_in.team_id, "Creating tools")
 
-    if not check_is_team_admin(db, current_user.id, tool_in.team_id):
+    if not check_is_team_member(db, current_user.id, tool_in.team_id):
         raise HTTPException(
             status_code=403,
-            detail="User must be a team admin (is_team_admin) for the active team to create tools."
+            detail="User must be a member of the active team to create tools."
         )
 
     return crud.create_tool(db=db, tool_in=tool_in, user_id=current_user.id)
@@ -52,6 +52,20 @@ def read_tools(
     db: Session = Depends(database.get_db)
 ):
     return crud.get_tools(db=db, skip=skip, limit=limit)
+
+
+@router.get("/team/{team_id}", response_model=List[schemas.ToolResponse])
+def read_team_tools(
+    team_id: int,
+    db: Session = Depends(database.get_db),
+    current_user: models.User = Depends(get_current_user)
+):
+    # Return tools owned by this team or flagged as any_dataset
+    tools = db.query(models.Tool).filter(
+        (models.Tool.team_id == team_id) | (models.Tool.any_dataset == True)
+    ).all()
+    tools.sort(key=lambda t: (t.name or "").lower())
+    return tools
 
 
 @router.get("/{tool_id}", response_model=schemas.ToolResponse)
@@ -74,10 +88,10 @@ def delete_tool(
 
     enforce_non_sandbox(db, db_tool.team_id, "Deleting tools")
 
-    if not check_is_team_admin(db, current_user.id, db_tool.team_id):
+    if not check_is_team_member(db, current_user.id, db_tool.team_id):
         raise HTTPException(
             status_code=403,
-            detail="User must be a team admin (is_team_admin) for the active team to delete tools."
+            detail="User must be a member of the active team to delete tools."
         )
 
     try:
@@ -101,10 +115,10 @@ def update_tool(
 
     enforce_non_sandbox(db, db_tool.team_id, "Updating tools")
 
-    if not check_is_team_admin(db, current_user.id, db_tool.team_id):
+    if not check_is_team_member(db, current_user.id, db_tool.team_id):
         raise HTTPException(
             status_code=403,
-            detail="User must be a team admin (is_team_admin) for the active team to update tools."
+            detail="User must be a member of the active team to update tools."
         )
 
     return crud.update_tool(db=db, db_tool=db_tool, tool_in=tool_in)
@@ -123,10 +137,10 @@ def link_tool(
 
     enforce_non_sandbox(db, db_tool.team_id, "Linking tools")
 
-    if not check_is_team_admin(db, current_user.id, db_tool.team_id):
+    if not check_is_team_member(db, current_user.id, db_tool.team_id):
         raise HTTPException(
             status_code=403,
-            detail="User must be a team admin (is_team_admin) for the active team to link tools."
+            detail="User must be a member of the active team to link tools."
         )
 
     if entity_type == 'dataset':
