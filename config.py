@@ -12,6 +12,9 @@ val = os.environ.get("ACCESS_TOKEN_EXPIRE_MINUTES", "600")
 ACCESS_TOKEN_EXPIRE_MINUTES = int(val.split('#')[0].strip()) if val else 600
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD")
+ALTCHA_HMAC_KEY = os.environ.get("ALTCHA_HMAC_KEY")
+RATE_LIMIT_REGISTER = os.environ.get("RATE_LIMIT_REGISTER", "5/minute")
+RATE_LIMIT_LOGIN = os.environ.get("RATE_LIMIT_LOGIN", "5/minute")
 DATABASE_PUBLIC_URL = os.environ.get("DATABASE_PUBLIC_URL")
 DATABASE_URL = os.environ.get("DATABASE_URL") or DATABASE_PUBLIC_URL
 if not DATABASE_URL or DATABASE_URL == "sqlite:///./cruk_datahub.db":

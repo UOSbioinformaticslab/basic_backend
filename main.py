@@ -5,6 +5,8 @@ from routers import snomed_filters, publications, datasets, projects, admin, aut
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi import Request, BackgroundTasks
 from fastapi.responses import JSONResponse
+from slowapi.errors import RateLimitExceeded
+from rate_limit import limiter
 import httpx
 import uuid
 import traceback
@@ -38,15 +40,12 @@ migrate()
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="CRUK Datahub")
+app.state.limiter = limiter
 
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-@app.exception_handler(StarletteHTTPException)
-async def http_exception_handler(request: Request, exc: StarletteHTTPException):
-    response = JSONResponse(
-        status_code=exc.status_code,
-        content={"message": exc.detail},
-    )
+
+def _add_cors_headers(request: Request, response: JSONResponse) -> JSONResponse:
     origin = request.headers.get("origin")
     if origin:
         response.headers["Access-Control-Allow-Origin"] = origin
@@ -54,6 +53,24 @@ async def http_exception_handler(request: Request, exc: StarletteHTTPException):
         response.headers["Access-Control-Allow-Methods"] = "*"
         response.headers["Access-Control-Allow-Headers"] = "*"
     return response
+
+
+@app.exception_handler(RateLimitExceeded)
+async def rate_limit_handler(request: Request, exc: RateLimitExceeded):
+    response = JSONResponse(
+        status_code=429,
+        content={"message": "Too many requests. Please wait a moment and try again."},
+    )
+    return _add_cors_headers(request, response)
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(request: Request, exc: StarletteHTTPException):
+    response = JSONResponse(
+        status_code=exc.status_code,
+        content={"message": exc.detail},
+    )
+    return _add_cors_headers(request, response)
 
 
 @app.exception_handler(Exception)

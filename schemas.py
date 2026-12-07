@@ -164,6 +164,10 @@ class UserCreate(BaseModel):
     applicant_organisation: Optional[str] = "University of Sussex"
 
 
+class UserRegister(UserCreate):
+    altcha_payload: str
+
+
 class UserResponse(BaseModel):
     id: int
     email: str

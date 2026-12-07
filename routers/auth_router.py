@@ -1,19 +1,36 @@
 # routers/auth.py
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 import models, auth, database, schemas, dependencies
+from config import RATE_LIMIT_REGISTER, RATE_LIMIT_LOGIN
+from rate_limit import limiter
+from helpers.altcha import create_altcha_challenge, verify_altcha_payload
 
 
 router = APIRouter(tags=["authentication"])
 
 
 
+@router.get("/altcha/challenge")
+@limiter.limit(RATE_LIMIT_REGISTER)
+def get_altcha_challenge(request: Request):
+    return create_altcha_challenge()
+
+
 @router.post("/register")
+@limiter.limit(RATE_LIMIT_REGISTER)
 def register_user(
-    user_in: schemas.UserCreate,
+    request: Request,
+    user_in: schemas.UserRegister,
     db: Session = Depends(database.get_db)
 ):
+    if not verify_altcha_payload(user_in.altcha_payload):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Bot verification failed. Please complete the verification check and try again.",
+        )
+
     existing_user = db.query(models.User).filter(models.User.email == user_in.email).first()
     if existing_user:
         raise HTTPException(status_code=400, detail="Email already registered")
@@ -102,7 +119,9 @@ def register_user(
 
 
 @router.post("/token")
+@limiter.limit(RATE_LIMIT_LOGIN)
 def login_for_access_token(
+        request: Request,
         form_data: OAuth2PasswordRequestForm = Depends(),
         db: Session = Depends(database.get_db)
 ):
