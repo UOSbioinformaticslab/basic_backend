@@ -14,6 +14,298 @@
       "is_topography": true
     },
     {
+      "name": "Bones, Joints and Articular Cartilage (C40-C41)",
+      "filter_ids": [
+        "0_0_0_3"
+      ],
+      "pattern": "\\b(bone\\s+(cancer|cancers|tumou?r|tumou?rs|neoplasm|neoplasms|sarcoma|sarcomas|malignanc(y|ies)|lesion|lesions)|osteosarcoma|chondrosarcoma|ewing('?s)?\\s+sarcoma|chordoma|giant\\s+cell\\s+tumou?r\\s+of\\s+bone|articular\\s+cartilage|skeletal\\s+sarcoma|C40[-\u2013]C41)\\b",
+      "negative_pattern": "\\b(bone\\s+marrow|bone\\s+metastas[ei]s|bone\\s+scan|bone\\s+(mineral\\s+)?density|osteoporosis)\\b",
+      "case_sensitive": false,
+      "matched_term": "Bones, joints and articular cartilage (C40-C41)",
+      "rationale": "Maps primary bone, joint, and articular cartilage cancers (e.g. osteosarcoma, chondrosarcoma, Ewing sarcoma) to C40-C41 while excluding bone marrow (C42.1) and bone metastases",
+      "is_topography": true
+    },
+    {
+      "name": "Bones, Joints and Articular Cartilage of Limbs (C40)",
+      "filter_ids": [
+        "0_0_0_3_0"
+      ],
+      "pattern": "\\b(C40(\\.[0-9])?|bones?,\\s+joints\\s+and\\s+articular\\s+cartilage\\s+of\\s+limbs|long\\s+bone(s)?\\s+(cancer|tumou?r|sarcoma|osteosarcoma)|bone(s)?\\s+of\\s+(the\\s+)?(upper|lower)?\\s*limb(s)?|(femur|tibia|humerus|scapula)\\s+(osteosarcoma|chondrosarcoma|sarcoma|tumou?r|cancer))\\b",
+      "negative_pattern": "\\b(bone\\s+marrow|bone\\s+metastas[ei]s)\\b",
+      "case_sensitive": false,
+      "matched_term": "C40 Bones, joints and articular cartilage of limbs",
+      "rationale": "Matches ICD-O C40 codes and primary bone/joint malignancies of the limbs",
+      "is_topography": true
+    },
+    {
+      "name": "Bones, Joints and Articular Cartilage of Other/Unspecified Sites (C41)",
+      "filter_ids": [
+        "0_0_0_3_1"
+      ],
+      "pattern": "\\b(C41(\\.[0-9])?|bones?,\\s+joints\\s+and\\s+articular\\s+cartilage\\s+of\\s+other\\s+and\\s+unspecified\\s+sites|osteosarcoma|chondrosarcoma|ewing('?s)?\\s+sarcoma|chordoma|(pelvic\\s+bone|vertebral|mandible|craniofacial|rib)\\s+(osteosarcoma|chondrosarcoma|sarcoma|tumou?r|cancer)|primary\\s+bone\\s+(cancer|tumou?r|sarcoma|malignancy))\\b",
+      "negative_pattern": "\\b(bone\\s+marrow|bone\\s+metastas[ei]s)\\b",
+      "case_sensitive": false,
+      "matched_term": "C41 Bones, joints and articular cartilage of other and unspecified sites",
+      "rationale": "Matches ICD-O C41 codes and primary bone/cartilage malignancies of axial or unspecified sites",
+      "is_topography": true
+    },
+    {
+      "name": "Lip, Oral Cavity and Pharynx (C00-C14)",
+      "filter_ids": [
+        "0_0_0_0"
+      ],
+      "pattern": "\\b(C00[-\u2013]C14|head\\s+and\\s+neck\\s+(cancer|cancers|squamous\\s+cell|carcinoma|tumou?r)|hnscc|oral\\s+cavity\\s+(cancer|carcinoma|tumou?r)|oropharyngeal\\s+cancer|pharyngeal\\s+cancer)\\b",
+      "case_sensitive": false,
+      "matched_term": "C00-C14 Lip, oral cavity and pharynx",
+      "rationale": "Matches ICD-O C00-C14 group and head & neck / oral cavity / pharyngeal cancers",
+      "is_topography": true
+    },
+    {
+      "name": "Lip (C00)",
+      "filter_ids": [
+        "0_0_0_0_0"
+      ],
+      "pattern": "\\b(C00(\\.[0-9])?|lip\\s+(cancer|carcinoma|squamous\\s+cell|tumou?r|neoplasm|melanoma))\\b",
+      "negative_pattern": "\\b(lipid|lipoprotein|liposarcoma|lipoma)\\b",
+      "case_sensitive": false,
+      "matched_term": "C00 Lip",
+      "rationale": "Matches ICD-O C00 and lip malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Base of Tongue (C01)",
+      "filter_ids": [
+        "0_0_0_0_1"
+      ],
+      "pattern": "\\b(C01(\\.9)?|base\\s+of\\s+(the\\s+)?tongue\\s+(cancer|carcinoma|tumou?r|scc))\\b",
+      "case_sensitive": false,
+      "matched_term": "C01 Base of tongue",
+      "rationale": "Matches ICD-O C01 and base of tongue malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Tongue, Other/Unspecified (C02)",
+      "filter_ids": [
+        "0_0_0_0_2"
+      ],
+      "pattern": "\\b(C02(\\.[0-9])?|tongue\\s+(cancer|carcinoma|squamous\\s+cell|tumou?r|neoplasm)|oral\\s+tongue)\\b",
+      "negative_pattern": "\\b(base\\s+of\\s+(the\\s+)?tongue)\\b",
+      "case_sensitive": false,
+      "matched_term": "C02 Tongue",
+      "rationale": "Matches ICD-O C02 and oral/unspecified tongue malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Gum / Gingiva (C03)",
+      "filter_ids": [
+        "0_0_0_0_3"
+      ],
+      "pattern": "\\b(C03(\\.[0-9])?|gingival\\s+(cancer|carcinoma|squamous\\s+cell|tumou?r)|gum\\s+(cancer|carcinoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C03 Gum",
+      "rationale": "Matches ICD-O C03 and gingival/gum malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Floor of Mouth (C04)",
+      "filter_ids": [
+        "0_0_0_0_4"
+      ],
+      "pattern": "\\b(C04(\\.[0-9])?|floor\\s+of\\s+(the\\s+)?mouth(\\s+(cancer|carcinoma|tumou?r|scc))?)\\b",
+      "case_sensitive": false,
+      "matched_term": "C04 Floor of mouth",
+      "rationale": "Matches ICD-O C04 and floor of mouth malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Palate (C05)",
+      "filter_ids": [
+        "0_0_0_0_5"
+      ],
+      "pattern": "\\b(C05(\\.[0-9])?|(hard|soft)\\s+palate\\s+(cancer|carcinoma|tumou?r)|palate\\s+(cancer|carcinoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C05 Palate",
+      "rationale": "Matches ICD-O C05 and hard/soft palate malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Mouth, Other/Unspecified (C06)",
+      "filter_ids": [
+        "0_0_0_0_6"
+      ],
+      "pattern": "\\b(C06(\\.[0-9])?|buccal\\s+mucosa\\s+(cancer|carcinoma|tumou?r)|oral\\s+(cancer|carcinoma|squamous\\s+cell|tumou?r|malignancy)|mouth\\s+(cancer|carcinoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C06 Mouth",
+      "rationale": "Matches ICD-O C06 and oral/buccal mucosa malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Parotid Gland (C07)",
+      "filter_ids": [
+        "0_0_0_0_7"
+      ],
+      "pattern": "\\b(C07(\\.9)?|parotid(\\s+gland)?\\s+(cancer|carcinoma|tumou?r|neoplasm|adenocarcinoma))\\b",
+      "case_sensitive": false,
+      "matched_term": "C07 Parotid gland",
+      "rationale": "Matches ICD-O C07 and parotid gland malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Major Salivary Glands (C08)",
+      "filter_ids": [
+        "0_0_0_0_8"
+      ],
+      "pattern": "\\b(C08(\\.[0-9])?|(major\\s+)?salivary\\s+gland\\s+(cancer|carcinoma|tumou?r|neoplasm)|submandibular\\s+gland\\s+(cancer|carcinoma|tumou?r)|sublingual\\s+gland\\s+(cancer|carcinoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C08 Major salivary glands",
+      "rationale": "Matches ICD-O C08 and salivary gland malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Tonsil (C09)",
+      "filter_ids": [
+        "0_0_0_0_9"
+      ],
+      "pattern": "\\b(C09(\\.[0-9])?|tonsil(lar)?\\s+(cancer|carcinoma|squamous\\s+cell|tumou?r|fossa))\\b",
+      "case_sensitive": false,
+      "matched_term": "C09 Tonsil",
+      "rationale": "Matches ICD-O C09 and tonsillar malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Oropharynx (C10)",
+      "filter_ids": [
+        "0_0_0_0_10"
+      ],
+      "pattern": "\\b(C10(\\.[0-9])?|oropharynx|oropharyngeal\\s+(cancer|carcinoma|squamous\\s+cell|tumou?r|opscc))\\b",
+      "case_sensitive": false,
+      "matched_term": "C10 Oropharynx",
+      "rationale": "Matches ICD-O C10 and oropharyngeal malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Nasopharynx (C11)",
+      "filter_ids": [
+        "0_0_0_0_11"
+      ],
+      "pattern": "\\b(C11(\\.[0-9])?|nasopharynx|nasopharyngeal\\s+(cancer|carcinoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C11 Nasopharynx",
+      "rationale": "Matches ICD-O C11 and nasopharyngeal carcinoma",
+      "is_topography": true
+    },
+    {
+      "name": "Pyriform Sinus (C12)",
+      "filter_ids": [
+        "0_0_0_0_12"
+      ],
+      "pattern": "\\b(C12(\\.9)?|p[yi]riform\\s+sinus(\\s+(cancer|carcinoma|tumou?r))?)\\b",
+      "case_sensitive": false,
+      "matched_term": "C12 Pyriform sinus",
+      "rationale": "Matches ICD-O C12 and pyriform/piriform sinus malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Hypopharynx (C13)",
+      "filter_ids": [
+        "0_0_0_0_13"
+      ],
+      "pattern": "\\b(C13(\\.[0-9])?|hypopharynx|hypopharyngeal\\s+(cancer|carcinoma|squamous\\s+cell|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C13 Hypopharynx",
+      "rationale": "Matches ICD-O C13 and hypopharyngeal malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Pharynx and Ill-Defined Oral Sites (C14)",
+      "filter_ids": [
+        "0_0_0_0_14"
+      ],
+      "pattern": "\\b(C14(\\.[0-9])?|pharynx\\s+(cancer|carcinoma|tumou?r)|pharyngeal\\s+(cancer|carcinoma|tumou?r)|waldeyer('?s)?\\s+ring)\\b",
+      "case_sensitive": false,
+      "matched_term": "C14 Pharynx",
+      "rationale": "Matches ICD-O C14 and ill-defined oral/pharyngeal malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Digestive Organs (C15-C26)",
+      "filter_ids": [
+        "0_0_0_1"
+      ],
+      "pattern": "\\b(C15[-\u2013]C26|digestive\\s+(organ|organs|tract|system)\\s+(cancer|cancers|tumou?r|malignanc(y|ies))|gastrointestinal\\s+(cancer|cancers|tumou?r|malignanc(y|ies))|gi\\s+(cancer|cancers|tumou?r|malignanc(y|ies)))\\b",
+      "negative_pattern": "\\b(gastrointestinal\\s+stromal\\s+tumou?r|gist)\\b",
+      "case_sensitive": false,
+      "matched_term": "C15-C26 Digestive organs",
+      "rationale": "Matches ICD-O C15-C26 group and general digestive/GI tract cancers",
+      "is_topography": true
+    },
+    {
+      "name": "Small Intestine (C17)",
+      "filter_ids": [
+        "0_0_0_1_2"
+      ],
+      "pattern": "\\b(C17(\\.[0-9])?|small\\s+(intestine|bowel)\\s+(cancer|carcinoma|adenocarcinoma|tumou?r|neoplasm)|duodenal\\s+(cancer|carcinoma|adenocarcinoma|tumou?r)|jejunal\\s+(cancer|carcinoma|tumou?r)|ileal\\s+(cancer|carcinoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C17 Small intestine",
+      "rationale": "Matches ICD-O C17 and small intestine / duodenal / jejunal / ileal malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Rectosigmoid Junction (C19)",
+      "filter_ids": [
+        "0_0_0_1_4"
+      ],
+      "pattern": "\\b(C19(\\.9)?|rectosigmoid(\\s+junction)?(\\s+(cancer|carcinoma|adenocarcinoma|tumou?r))?)\\b",
+      "case_sensitive": false,
+      "matched_term": "C19 Rectosigmoid junction",
+      "rationale": "Matches ICD-O C19 and rectosigmoid junction malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Anus and Anal Canal (C21)",
+      "filter_ids": [
+        "0_0_0_1_6"
+      ],
+      "pattern": "\\b(C21(\\.[0-9])?|anal\\s+(cancer|carcinoma|squamous\\s+cell|tumou?r|canal\\s+cancer|canal\\s+carcinoma)|anus\\s+(cancer|carcinoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C21 Anus and anal canal",
+      "rationale": "Matches ICD-O C21 and anal / anal canal malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Gallbladder (C23)",
+      "filter_ids": [
+        "0_0_0_1_8"
+      ],
+      "pattern": "\\b(C23(\\.9)?|gallbladder\\s+(cancer|carcinoma|adenocarcinoma|tumou?r|neoplasm))\\b",
+      "case_sensitive": false,
+      "matched_term": "C23 Gallbladder",
+      "rationale": "Matches ICD-O C23 and gallbladder malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Biliary Tract (C24)",
+      "filter_ids": [
+        "0_0_0_1_9"
+      ],
+      "pattern": "\\b(C24(\\.[0-9])?|biliary\\s+tract\\s+(cancer|carcinoma|tumou?r|neoplasm)|cholangiocarcinoma|bile\\s+duct\\s+(cancer|carcinoma|tumou?r)|ampulla\\s+of\\s+vater)\\b",
+      "case_sensitive": false,
+      "matched_term": "C24 Biliary tract",
+      "rationale": "Matches ICD-O C24, cholangiocarcinoma, bile duct, and ampullary malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Other Digestive Organs (C26)",
+      "filter_ids": [
+        "0_0_0_1_11"
+      ],
+      "pattern": "\\b(C26(\\.[0-9])?|ill[- ]defined\\s+digestive\\s+(organ|organs|tract)|intestinal\\s+tract,\\s*nos)\\b",
+      "case_sensitive": false,
+      "matched_term": "C26 Other digestive organs",
+      "rationale": "Matches ICD-O C26 and ill-defined digestive organ designations",
+      "is_topography": true
+    },
+    {
       "name": "Leukaemia and Myeloma Acronyms (Bone Marrow)",
       "filter_ids": [
         "0_0_0_4_1"
@@ -255,7 +547,7 @@
       "filter_ids": [
         "0_0_0_10_3"
       ],
-      "pattern": "\\b(endometrium|endometrial)\\b",
+      "pattern": "\\b(C54(\\.[0-9])?|corpus\\s+uteri(\\s+(cancer|carcinoma|tumou?r))?|endometrial\\s+(cancer|carcinoma|adenocarcinoma|tumou?r)|uterine\\s+(cancer|carcinoma|sarcoma))\\b",
       "matched_term": "Endometrium",
       "rationale": "Direct anatomical topography match for endometrium",
       "is_topography": true
@@ -279,138 +571,1602 @@
       "matched_term": "Spleen",
       "rationale": "Direct anatomical topography match for spleen",
       "is_topography": true
+    },
+    {
+      "name": "Respiratory System and Intrathoracic Organs (C30-C39)",
+      "filter_ids": [
+        "0_0_0_2"
+      ],
+      "pattern": "\\b(C30[-\u2013]C39|respiratory\\s+(system|tract)\\s+(cancer|carcinoma|tumou?r|malignanc(y|ies))|intrathoracic\\s+(tumou?r|malignanc(y|ies)|cancer)|thoracic\\s+(cancer|oncology|malignancy))\\b",
+      "case_sensitive": false,
+      "matched_term": "C30-C39 Respiratory system",
+      "rationale": "Matches ICD-O C30-C39 group and general respiratory/thoracic cancers",
+      "is_topography": true
+    },
+    {
+      "name": "Nasal Cavity and Middle Ear (C30)",
+      "filter_ids": [
+        "0_0_0_2_0"
+      ],
+      "pattern": "\\b(C30(\\.[01])?|nasal\\s+cavity\\s+(cancer|carcinoma|tumou?r|melanoma)|sinonasal\\s+(cancer|carcinoma|tumou?r)|middle\\s+ear\\s+(cancer|carcinoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C30 Nasal cavity and middle ear",
+      "rationale": "Matches ICD-O C30 and sinonasal/middle ear malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Accessory Sinuses (C31)",
+      "filter_ids": [
+        "0_0_0_2_1"
+      ],
+      "pattern": "\\b(C31(\\.[0-9])?|accessory\\s+sinus(es)?(\\s+(cancer|carcinoma|tumou?r))?|(paranasal|maxillary|ethmoid|sphenoid|frontal)\\s+sinus\\s+(cancer|carcinoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C31 Accessory sinuses",
+      "rationale": "Matches ICD-O C31 and paranasal/accessory sinus malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Larynx (C32)",
+      "filter_ids": [
+        "0_0_0_2_2"
+      ],
+      "pattern": "\\b(C32(\\.[0-9])?|laryn(x|geal)\\s+(cancer|carcinoma|squamous\\s+cell|tumou?r|neoplasm)|glottic\\s+(cancer|carcinoma)|supraglottic\\s+(cancer|carcinoma)|subglottic\\s+(cancer|carcinoma))\\b",
+      "case_sensitive": false,
+      "matched_term": "C32 Larynx",
+      "rationale": "Matches ICD-O C32 and laryngeal malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Trachea (C33)",
+      "filter_ids": [
+        "0_0_0_2_3"
+      ],
+      "pattern": "\\b(C33(\\.9)?|trachea(l)?\\s+(cancer|carcinoma|adenoid\\s+cystic|tumou?r|neoplasm))\\b",
+      "case_sensitive": false,
+      "matched_term": "C33 Trachea",
+      "rationale": "Matches ICD-O C33 and tracheal malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Thymus (C37)",
+      "filter_ids": [
+        "0_0_0_2_5"
+      ],
+      "pattern": "\\b(C37(\\.9)?|thymoma|thymic\\s+(carcinoma|cancer|tumou?r|neoplasm)|thymus\\s+(cancer|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C37 Thymus",
+      "rationale": "Matches ICD-O C37, thymoma, and thymic carcinoma",
+      "is_topography": true
+    },
+    {
+      "name": "Heart, Mediastinum, and Pleura (C38)",
+      "filter_ids": [
+        "0_0_0_2_6"
+      ],
+      "pattern": "\\b(C38(\\.[0-9])?|pleural\\s+(mesothelioma|cancer|tumou?r|malignancy)|mesothelioma|mediastinal\\s+(tumou?r|cancer|neoplasm|germ\\s+cell)|cardiac\\s+(sarcoma|tumou?r|myxoma))\\b",
+      "case_sensitive": false,
+      "matched_term": "C38 Heart, mediastinum, and pleura",
+      "rationale": "Matches ICD-O C38, pleural mesothelioma, and mediastinal/cardiac tumours",
+      "is_topography": true
+    },
+    {
+      "name": "Other Respiratory/Intrathoracic Sites (C39)",
+      "filter_ids": [
+        "0_0_0_2_7"
+      ],
+      "pattern": "\\b(C39(\\.[0-9])?|upper\\s+respiratory\\s+tract\\s+(cancer|carcinoma|tumou?r)|ill[- ]defined\\s+respiratory\\s+(site|tract))\\b",
+      "case_sensitive": false,
+      "matched_term": "C39 Other respiratory sites",
+      "rationale": "Matches ICD-O C39 and ill-defined respiratory malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Hematopoietic and Reticuloendothelial Systems (C42)",
+      "filter_ids": [
+        "0_0_0_4"
+      ],
+      "pattern": "\\b(C42(\\.[0-9])?|h[ae]matopoietic\\s+(malignanc(y|ies)|system|neoplasm)|h[ae]matologic(al)?\\s+(cancer|malignanc(y|ies)|neoplasm)|blood\\s+(cancer|cancers|malignancy))\\b",
+      "case_sensitive": false,
+      "matched_term": "C42 Hematopoietic system",
+      "rationale": "Matches ICD-O C42 group and hematologic/blood malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Reticuloendothelial System, NOS (C42.3)",
+      "filter_ids": [
+        "0_0_0_4_3"
+      ],
+      "pattern": "\\b(C42\\.3|reticuloendothelial\\s+(system|neoplasm|sarcoma|tumou?r)|histiocytic\\s+sarcoma)\\b",
+      "case_sensitive": false,
+      "matched_term": "C42.3 Reticuloendothelial system",
+      "rationale": "Matches ICD-O C42.3 and reticuloendothelial malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Hematopoietic System, NOS (C42.4)",
+      "filter_ids": [
+        "0_0_0_4_4"
+      ],
+      "pattern": "\\b(C42\\.4|h[ae]matopoietic\\s+system,?\\s*nos|myeloproliferative\\s+(neoplasm|disorder)|mpn)\\b",
+      "case_sensitive": false,
+      "matched_term": "C42.4 Hematopoietic system, nos",
+      "rationale": "Matches ICD-O C42.4 and myeloproliferative neoplasms",
+      "is_topography": true
+    },
+    {
+      "name": "Skin of Lip (C44.0)",
+      "filter_ids": [
+        "0_0_0_5_0"
+      ],
+      "pattern": "\\b(C44\\.0|skin\\s+of\\s+(the\\s+)?lip\\s+(cancer|carcinoma|melanoma|bcc|scc))\\b",
+      "case_sensitive": false,
+      "matched_term": "C44.0 Skin of lip",
+      "rationale": "Matches ICD-O C44.0",
+      "is_topography": true
+    },
+    {
+      "name": "Eyelid (C44.1)",
+      "filter_ids": [
+        "0_0_0_5_1"
+      ],
+      "pattern": "\\b(C44\\.1|eyelid\\s+(cancer|carcinoma|melanoma|sebaceous\\s+carcinoma|bcc|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C44.1 Eyelid",
+      "rationale": "Matches ICD-O C44.1 and eyelid skin cancers",
+      "is_topography": true
+    },
+    {
+      "name": "External Ear (C44.2)",
+      "filter_ids": [
+        "0_0_0_5_2"
+      ],
+      "pattern": "\\b(C44\\.2|(external\\s+ear|auricle|pinna)\\s+(cancer|carcinoma|melanoma|scc|bcc))\\b",
+      "case_sensitive": false,
+      "matched_term": "C44.2 External ear",
+      "rationale": "Matches ICD-O C44.2",
+      "is_topography": true
+    },
+    {
+      "name": "Skin of Face (C44.3)",
+      "filter_ids": [
+        "0_0_0_5_3"
+      ],
+      "pattern": "\\b(C44\\.3|(facial|cheek|forehead|nose|chin)\\s+skin\\s+(cancer|carcinoma|melanoma|bcc|scc))\\b",
+      "case_sensitive": false,
+      "matched_term": "C44.3 Skin of face",
+      "rationale": "Matches ICD-O C44.3",
+      "is_topography": true
+    },
+    {
+      "name": "Skin of Scalp and Neck (C44.4)",
+      "filter_ids": [
+        "0_0_0_5_4"
+      ],
+      "pattern": "\\b(C44\\.4|skin\\s+of\\s+(the\\s+)?(scalp|neck)(\\s+and\\s+neck)?\\s+(cancer|carcinoma|melanoma|bcc|scc)|(scalp|neck)\\s+melanoma)\\b",
+      "case_sensitive": false,
+      "matched_term": "C44.4 Skin of scalp and neck",
+      "rationale": "Matches ICD-O C44.4",
+      "is_topography": true
+    },
+    {
+      "name": "Skin of Trunk (C44.5)",
+      "filter_ids": [
+        "0_0_0_5_5"
+      ],
+      "pattern": "\\b(C44\\.5|skin\\s+of\\s+(the\\s+)?trunk\\s+(cancer|carcinoma|melanoma)|truncal\\s+melanoma)\\b",
+      "case_sensitive": false,
+      "matched_term": "C44.5 Skin of trunk",
+      "rationale": "Matches ICD-O C44.5",
+      "is_topography": true
+    },
+    {
+      "name": "Skin of Upper Limb and Shoulder (C44.6)",
+      "filter_ids": [
+        "0_0_0_5_6"
+      ],
+      "pattern": "\\b(C44\\.6|skin\\s+of\\s+(the\\s+)?(upper\\s+limb|arm|shoulder)\\s+(cancer|carcinoma|melanoma))\\b",
+      "case_sensitive": false,
+      "matched_term": "C44.6 Skin of upper limb",
+      "rationale": "Matches ICD-O C44.6",
+      "is_topography": true
+    },
+    {
+      "name": "Skin of Lower Limb and Hip (C44.7)",
+      "filter_ids": [
+        "0_0_0_5_7"
+      ],
+      "pattern": "\\b(C44\\.7|skin\\s+of\\s+(the\\s+)?(lower\\s+limb|leg|hip|foot|acral)\\s+(cancer|carcinoma|melanoma)|acral\\s+lentiginous\\s+melanoma)\\b",
+      "case_sensitive": false,
+      "matched_term": "C44.7 Skin of lower limb",
+      "rationale": "Matches ICD-O C44.7",
+      "is_topography": true
+    },
+    {
+      "name": "Overlapping Lesion of Skin (C44.8)",
+      "filter_ids": [
+        "0_0_0_5_8"
+      ],
+      "pattern": "\\b(C44\\.8|overlapping\\s+lesion\\s+of\\s+skin)\\b",
+      "case_sensitive": false,
+      "matched_term": "C44.8 Overlapping lesion of skin",
+      "rationale": "Matches ICD-O C44.8",
+      "is_topography": true
+    },
+    {
+      "name": "Skin, NOS (C44.9)",
+      "filter_ids": [
+        "0_0_0_5_9"
+      ],
+      "pattern": "\\b(C44\\.9|cutaneous\\s+(melanoma|squamous\\s+cell|basal\\s+cell|carcinoma)|skin\\s+(cancer|carcinoma|melanoma|neoplasm))\\b",
+      "case_sensitive": false,
+      "matched_term": "C44.9 Skin, nos",
+      "rationale": "Matches ICD-O C44.9 and general cutaneous malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Peripheral Nerves and Autonomic Nervous System (C47)",
+      "filter_ids": [
+        "0_0_0_6"
+      ],
+      "pattern": "\\b(C47(\\.[0-9])?|peripheral\\s+nerve\\s+(sheath\\s+)?tumou?r|mpnst|schwannoma|neurofibroma|autonomic\\s+nervous\\s+system\\s+(tumou?r|cancer)|neuroblastoma)\\b",
+      "case_sensitive": false,
+      "matched_term": "C47 Peripheral nerves",
+      "rationale": "Matches ICD-O C47 group, MPNST, schwannoma, and neuroblastoma",
+      "is_topography": true
+    },
+    {
+      "name": "Peripheral Nerves Head/Face/Neck (C47.0)",
+      "filter_ids": [
+        "0_0_0_6_0"
+      ],
+      "pattern": "\\b(C47\\.0|peripheral\\s+nerves?\\s+of\\s+(the\\s+)?(head|face|neck))\\b",
+      "case_sensitive": false,
+      "matched_term": "C47.0 Peripheral nerves head/neck",
+      "rationale": "Matches ICD-O C47.0",
+      "is_topography": true
+    },
+    {
+      "name": "Peripheral Nerves Upper Limb/Shoulder (C47.1)",
+      "filter_ids": [
+        "0_0_0_6_1"
+      ],
+      "pattern": "\\b(C47\\.1|peripheral\\s+nerves?\\s+of\\s+(the\\s+)?(upper\\s+limb|arm|shoulder|brachial\\s+plexus))\\b",
+      "case_sensitive": false,
+      "matched_term": "C47.1 Peripheral nerves upper limb",
+      "rationale": "Matches ICD-O C47.1",
+      "is_topography": true
+    },
+    {
+      "name": "Peripheral Nerves Lower Limb/Hip (C47.2)",
+      "filter_ids": [
+        "0_0_0_6_2"
+      ],
+      "pattern": "\\b(C47\\.2|peripheral\\s+nerves?\\s+of\\s+(the\\s+)?(lower\\s+limb|leg|hip|sciatic))\\b",
+      "case_sensitive": false,
+      "matched_term": "C47.2 Peripheral nerves lower limb",
+      "rationale": "Matches ICD-O C47.2",
+      "is_topography": true
+    },
+    {
+      "name": "Peripheral Nerves Thorax (C47.3)",
+      "filter_ids": [
+        "0_0_0_6_3"
+      ],
+      "pattern": "\\b(C47\\.3|peripheral\\s+nerves?\\s+of\\s+(the\\s+)?thorax)\\b",
+      "case_sensitive": false,
+      "matched_term": "C47.3 Peripheral nerves thorax",
+      "rationale": "Matches ICD-O C47.3",
+      "is_topography": true
+    },
+    {
+      "name": "Peripheral Nerves Abdomen (C47.4)",
+      "filter_ids": [
+        "0_0_0_6_4"
+      ],
+      "pattern": "\\b(C47\\.4|peripheral\\s+nerves?\\s+of\\s+(the\\s+)?abdomen)\\b",
+      "case_sensitive": false,
+      "matched_term": "C47.4 Peripheral nerves abdomen",
+      "rationale": "Matches ICD-O C47.4",
+      "is_topography": true
+    },
+    {
+      "name": "Peripheral Nerves Pelvis (C47.5)",
+      "filter_ids": [
+        "0_0_0_6_5"
+      ],
+      "pattern": "\\b(C47\\.5|peripheral\\s+nerves?\\s+of\\s+(the\\s+)?pelvis)\\b",
+      "case_sensitive": false,
+      "matched_term": "C47.5 Peripheral nerves pelvis",
+      "rationale": "Matches ICD-O C47.5",
+      "is_topography": true
+    },
+    {
+      "name": "Peripheral Nerves Trunk, NOS (C47.6)",
+      "filter_ids": [
+        "0_0_0_6_6"
+      ],
+      "pattern": "\\b(C47\\.6|peripheral\\s+nerves?\\s+of\\s+(the\\s+)?trunk)\\b",
+      "case_sensitive": false,
+      "matched_term": "C47.6 Peripheral nerves trunk",
+      "rationale": "Matches ICD-O C47.6",
+      "is_topography": true
+    },
+    {
+      "name": "Overlapping Peripheral Nerves (C47.8)",
+      "filter_ids": [
+        "0_0_0_6_7"
+      ],
+      "pattern": "\\b(C47\\.8|overlapping\\s+lesion\\s+of\\s+peripheral\\s+nerves)\\b",
+      "case_sensitive": false,
+      "matched_term": "C47.8 Overlapping peripheral nerves",
+      "rationale": "Matches ICD-O C47.8",
+      "is_topography": true
+    },
+    {
+      "name": "Autonomic Nervous System, NOS (C47.9)",
+      "filter_ids": [
+        "0_0_0_6_8"
+      ],
+      "pattern": "\\b(C47\\.9|autonomic\\s+nervous\\s+system,?\\s*nos|peripheral\\s+nerve\\s+sheath\\s+tumou?r)\\b",
+      "case_sensitive": false,
+      "matched_term": "C47.9 Autonomic nervous system",
+      "rationale": "Matches ICD-O C47.9",
+      "is_topography": true
+    },
+    {
+      "name": "Retroperitoneum and Peritoneum (C48)",
+      "filter_ids": [
+        "0_0_0_7"
+      ],
+      "pattern": "\\b(C48(\\.[0-8])?|retroperitone(al|um)\\s+(sarcoma|tumou?r|cancer|liposarcoma)|peritone(al|um)\\s+(carcinomatosis|mesothelioma|cancer|tumou?r|sarcoma)|primary\\s+peritoneal\\s+(cancer|carcinoma))\\b",
+      "case_sensitive": false,
+      "matched_term": "C48 Retroperitoneum and peritoneum",
+      "rationale": "Matches ICD-O C48 group and retroperitoneal/peritoneal malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Retroperitoneum (C48.0)",
+      "filter_ids": [
+        "0_0_0_7_0"
+      ],
+      "pattern": "\\b(C48\\.0|retroperitone(al|um)\\s+(sarcoma|liposarcoma|leiomyosarcoma|tumou?r|cancer|mass))\\b",
+      "case_sensitive": false,
+      "matched_term": "C48.0 Retroperitoneum",
+      "rationale": "Matches ICD-O C48.0",
+      "is_topography": true
+    },
+    {
+      "name": "Specified Parts of Peritoneum (C48.1)",
+      "filter_ids": [
+        "0_0_0_7_1"
+      ],
+      "pattern": "\\b(C48\\.1|(mesentery|omentum|mesocolon)\\s+(tumou?r|cancer|sarcoma)|pseudomyxoma\\s+peritonei)\\b",
+      "case_sensitive": false,
+      "matched_term": "C48.1 Specified parts of peritoneum",
+      "rationale": "Matches ICD-O C48.1",
+      "is_topography": true
+    },
+    {
+      "name": "Peritoneum, NOS (C48.2)",
+      "filter_ids": [
+        "0_0_0_7_2"
+      ],
+      "pattern": "\\b(C48\\.2|primary\\s+peritoneal\\s+(cancer|carcinoma|serous)|peritoneal\\s+mesothelioma|peritoneum[^.!?\\n]{0,15}(cancer|carcinoma|tumou?r|nos))\\b",
+      "case_sensitive": false,
+      "matched_term": "C48.2 Peritoneum, nos",
+      "rationale": "Matches ICD-O C48.2",
+      "is_topography": true
+    },
+    {
+      "name": "Overlapping Retroperitoneum/Peritoneum (C48.8)",
+      "filter_ids": [
+        "0_0_0_7_3"
+      ],
+      "pattern": "\\b(C48\\.8|overlapping\\s+lesion\\s+of\\s+retroperitoneum\\s+and\\s+peritoneum)\\b",
+      "case_sensitive": false,
+      "matched_term": "C48.8 Overlapping retroperitoneum",
+      "rationale": "Matches ICD-O C48.8",
+      "is_topography": true
+    },
+    {
+      "name": "Connective, Subcutaneous and Soft Tissues (C49)",
+      "filter_ids": [
+        "0_0_0_8"
+      ],
+      "pattern": "\\b(C49(\\.[0-9])?|soft[- ]tissue\\s+(sarcoma|tumou?r|cancer|neoplasm|malignancy)|liposarcoma|leiomyosarcoma|synovial\\s+sarcoma|rhabdomyosarcoma|angiosarcoma|fibrosarcoma|undifferentiated\\s+pleomorphic\\s+sarcoma)\\b",
+      "case_sensitive": false,
+      "matched_term": "C49 Connective and soft tissues",
+      "rationale": "Matches ICD-O C49 group and soft-tissue sarcomas",
+      "is_topography": true
+    },
+    {
+      "name": "Soft Tissues Head/Face/Neck (C49.0)",
+      "filter_ids": [
+        "0_0_0_8_0"
+      ],
+      "pattern": "\\b(C49\\.0|(head|face|neck)\\s+soft[- ]tissue\\s+(sarcoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C49.0 Soft tissues head/neck",
+      "rationale": "Matches ICD-O C49.0",
+      "is_topography": true
+    },
+    {
+      "name": "Soft Tissues Upper Limb/Shoulder (C49.1)",
+      "filter_ids": [
+        "0_0_0_8_1"
+      ],
+      "pattern": "\\b(C49\\.1|(upper\\s+limb|arm|shoulder)\\s+soft[- ]tissue\\s+(sarcoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C49.1 Soft tissues upper limb",
+      "rationale": "Matches ICD-O C49.1",
+      "is_topography": true
+    },
+    {
+      "name": "Soft Tissues Lower Limb/Hip (C49.2)",
+      "filter_ids": [
+        "0_0_0_8_2"
+      ],
+      "pattern": "\\b(C49\\.2|(lower\\s+limb|thigh|leg|hip)\\s+soft[- ]tissue\\s+(sarcoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C49.2 Soft tissues lower limb",
+      "rationale": "Matches ICD-O C49.2",
+      "is_topography": true
+    },
+    {
+      "name": "Soft Tissues Thorax (C49.3)",
+      "filter_ids": [
+        "0_0_0_8_3"
+      ],
+      "pattern": "\\b(C49\\.3|(thoracic|chest\\s+wall)\\s+soft[- ]tissue\\s+(sarcoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C49.3 Soft tissues thorax",
+      "rationale": "Matches ICD-O C49.3",
+      "is_topography": true
+    },
+    {
+      "name": "Soft Tissues Abdomen (C49.4)",
+      "filter_ids": [
+        "0_0_0_8_4"
+      ],
+      "pattern": "\\b(C49\\.4|(abdominal\\s+wall|abdomen)\\s+soft[- ]tissue\\s+(sarcoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C49.4 Soft tissues abdomen",
+      "rationale": "Matches ICD-O C49.4",
+      "is_topography": true
+    },
+    {
+      "name": "Soft Tissues Pelvis (C49.5)",
+      "filter_ids": [
+        "0_0_0_8_5"
+      ],
+      "pattern": "\\b(C49\\.5|(pelvic|pelvis|gluteal)\\s+soft[- ]tissue\\s+(sarcoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C49.5 Soft tissues pelvis",
+      "rationale": "Matches ICD-O C49.5",
+      "is_topography": true
+    },
+    {
+      "name": "Soft Tissues Trunk, NOS (C49.6)",
+      "filter_ids": [
+        "0_0_0_8_6"
+      ],
+      "pattern": "\\b(C49\\.6|trunk\\s+soft[- ]tissue\\s+(sarcoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C49.6 Soft tissues trunk",
+      "rationale": "Matches ICD-O C49.6",
+      "is_topography": true
+    },
+    {
+      "name": "Overlapping Soft Tissues (C49.8)",
+      "filter_ids": [
+        "0_0_0_8_7"
+      ],
+      "pattern": "\\b(C49\\.8|overlapping\\s+lesion\\s+of\\s+connective,\\s+subcutaneous\\s+and\\s+other\\s+soft\\s+tissues)\\b",
+      "case_sensitive": false,
+      "matched_term": "C49.8 Overlapping soft tissues",
+      "rationale": "Matches ICD-O C49.8",
+      "is_topography": true
+    },
+    {
+      "name": "Soft Tissues, NOS (C49.9)",
+      "filter_ids": [
+        "0_0_0_8_8"
+      ],
+      "pattern": "\\b(C49\\.9|soft[- ]tissue\\s+sarcoma,?\\s*nos|connective\\s+tissue\\s+(sarcoma|cancer|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C49.9 Soft tissues, nos",
+      "rationale": "Matches ICD-O C49.9",
+      "is_topography": true
+    },
+    {
+      "name": "Nipple (C50.0)",
+      "filter_ids": [
+        "0_0_0_9_0"
+      ],
+      "pattern": "\\b(C50\\.0|paget('?s)?\\s+disease\\s+of\\s+(the\\s+)?nipple|nipple\\s+(cancer|carcinoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C50.0 Nipple",
+      "rationale": "Matches ICD-O C50.0",
+      "is_topography": true
+    },
+    {
+      "name": "Central Portion of Breast (C50.1)",
+      "filter_ids": [
+        "0_0_0_9_1"
+      ],
+      "pattern": "\\b(C50\\.1|central\\s+(portion\\s+of\\s+)?breast\\s+(cancer|tumou?r)|subareolar\\s+breast)\\b",
+      "case_sensitive": false,
+      "matched_term": "C50.1 Central breast",
+      "rationale": "Matches ICD-O C50.1",
+      "is_topography": true
+    },
+    {
+      "name": "Upper-Inner Quadrant of Breast (C50.2)",
+      "filter_ids": [
+        "0_0_0_9_2"
+      ],
+      "pattern": "\\b(C50\\.2|upper[- ]inner\\s+quadrant\\s+(of\\s+)?breast)\\b",
+      "case_sensitive": false,
+      "matched_term": "C50.2 UIQ breast",
+      "rationale": "Matches ICD-O C50.2",
+      "is_topography": true
+    },
+    {
+      "name": "Lower-Inner Quadrant of Breast (C50.3)",
+      "filter_ids": [
+        "0_0_0_9_3"
+      ],
+      "pattern": "\\b(C50\\.3|lower[- ]inner\\s+quadrant\\s+(of\\s+)?breast)\\b",
+      "case_sensitive": false,
+      "matched_term": "C50.3 LIQ breast",
+      "rationale": "Matches ICD-O C50.3",
+      "is_topography": true
+    },
+    {
+      "name": "Upper-Outer Quadrant of Breast (C50.4)",
+      "filter_ids": [
+        "0_0_0_9_4"
+      ],
+      "pattern": "\\b(C50\\.4|upper[- ]outer\\s+quadrant\\s+(of\\s+)?breast)\\b",
+      "case_sensitive": false,
+      "matched_term": "C50.4 UOQ breast",
+      "rationale": "Matches ICD-O C50.4",
+      "is_topography": true
+    },
+    {
+      "name": "Lower-Outer Quadrant of Breast (C50.5)",
+      "filter_ids": [
+        "0_0_0_9_5"
+      ],
+      "pattern": "\\b(C50\\.5|lower[- ]outer\\s+quadrant\\s+(of\\s+)?breast)\\b",
+      "case_sensitive": false,
+      "matched_term": "C50.5 LOQ breast",
+      "rationale": "Matches ICD-O C50.5",
+      "is_topography": true
+    },
+    {
+      "name": "Axillary Tail of Breast (C50.6)",
+      "filter_ids": [
+        "0_0_0_9_6"
+      ],
+      "pattern": "\\b(C50\\.6|axillary\\s+tail\\s+(of\\s+spence|of\\s+breast))\\b",
+      "case_sensitive": false,
+      "matched_term": "C50.6 Axillary tail of breast",
+      "rationale": "Matches ICD-O C50.6",
+      "is_topography": true
+    },
+    {
+      "name": "Overlapping Lesion of Breast (C50.8)",
+      "filter_ids": [
+        "0_0_0_9_7"
+      ],
+      "pattern": "\\b(C50\\.8|overlapping\\s+lesion\\s+of\\s+breast|multicentric\\s+breast\\s+cancer)\\b",
+      "case_sensitive": false,
+      "matched_term": "C50.8 Overlapping breast",
+      "rationale": "Matches ICD-O C50.8",
+      "is_topography": true
+    },
+    {
+      "name": "Breast, NOS (C50.9)",
+      "filter_ids": [
+        "0_0_0_9_8"
+      ],
+      "pattern": "\\b(C50\\.9|breast\\s+(cancer|carcinoma|tumou?r|neoplasm)|mammary\\s+(carcinoma|tumou?r)|tnbc|dcis)\\b",
+      "case_sensitive": false,
+      "matched_term": "C50.9 Breast, nos",
+      "rationale": "Matches ICD-O C50.9 and general breast cancer designations",
+      "is_topography": true
+    },
+    {
+      "name": "Female Genital Organs (C51-C58)",
+      "filter_ids": [
+        "0_0_0_10"
+      ],
+      "pattern": "\\b(C51[-\u2013]C58|gyn[ae]cologic(al)?\\s+(cancer|cancers|malignanc(y|ies)|tumou?r|oncology)|female\\s+genital\\s+(cancer|tract\\s+cancer|organs))\\b",
+      "case_sensitive": false,
+      "matched_term": "C51-C58 Female genital organs",
+      "rationale": "Matches ICD-O C51-C58 group and gynaecological cancers",
+      "is_topography": true
+    },
+    {
+      "name": "Vulva (C51)",
+      "filter_ids": [
+        "0_0_0_10_0"
+      ],
+      "pattern": "\\b(C51(\\.[0-9])?|vulva(r|l)?\\s+(cancer|carcinoma|squamous\\s+cell|melanoma|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C51 Vulva",
+      "rationale": "Matches ICD-O C51 and vulval/vulvar malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Vagina (C52)",
+      "filter_ids": [
+        "0_0_0_10_1"
+      ],
+      "pattern": "\\b(C52(\\.9)?|vagina(l)?\\s+(cancer|carcinoma|squamous\\s+cell|tumou?r|neoplasm))\\b",
+      "case_sensitive": false,
+      "matched_term": "C52 Vagina",
+      "rationale": "Matches ICD-O C52 and vaginal malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Other Female Genital Organs (C57)",
+      "filter_ids": [
+        "0_0_0_10_6"
+      ],
+      "pattern": "\\b(C57(\\.[0-9])?|fallopian\\s+tube\\s+(cancer|carcinoma|tumou?r)|broad\\s+ligament\\s+(tumou?r|sarcoma)|uterine\\s+adnexa)\\b",
+      "case_sensitive": false,
+      "matched_term": "C57 Other female genital",
+      "rationale": "Matches ICD-O C57 and fallopian tube/adnexal malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Placenta (C58)",
+      "filter_ids": [
+        "0_0_0_10_7"
+      ],
+      "pattern": "\\b(C58(\\.[0-9])?|placenta(l)?\\s+(cancer|carcinoma|tumou?r|site\\s+trophoblastic\\s+tumou?r)|gestational\\s+trophoblastic\\s+(neoplasia|disease|tumou?r)|choriocarcinoma|molar\\s+pregnancy)\\b",
+      "case_sensitive": false,
+      "matched_term": "C58 Placenta",
+      "rationale": "Matches ICD-O C58 and gestational trophoblastic neoplasia",
+      "is_topography": true
+    },
+    {
+      "name": "Male Genital Organs (C60-C63)",
+      "filter_ids": [
+        "0_0_0_11"
+      ],
+      "pattern": "\\b(C60[-\u2013]C63|male\\s+genital\\s+(cancer|organs|tract)|urologic(al)?\\s+male\\s+cancer)\\b",
+      "case_sensitive": false,
+      "matched_term": "C60-C63 Male genital organs",
+      "rationale": "Matches ICD-O C60-C63 group",
+      "is_topography": true
+    },
+    {
+      "name": "Penis (C60)",
+      "filter_ids": [
+        "0_0_0_11_0"
+      ],
+      "pattern": "\\b(C60(\\.[0-9])?|peni(le|s)\\s+(cancer|carcinoma|squamous\\s+cell|tumou?r|neoplasm))\\b",
+      "case_sensitive": false,
+      "matched_term": "C60 Penis",
+      "rationale": "Matches ICD-O C60 and penile malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Testis (C62)",
+      "filter_ids": [
+        "0_0_0_11_2"
+      ],
+      "pattern": "\\b(C62(\\.[0-9])?|test(is|icular)\\s+(cancer|tumou?r|germ\\s+cell|seminoma|non[- ]?seminoma|carcinoma)|seminoma)\\b",
+      "case_sensitive": false,
+      "matched_term": "C62 Testis",
+      "rationale": "Matches ICD-O C62 and testicular germ cell / seminoma malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Other Male Genital Organs (C63)",
+      "filter_ids": [
+        "0_0_0_11_3"
+      ],
+      "pattern": "\\b(C63(\\.[0-9])?|epididymis\\s+(cancer|tumou?r)|spermatic\\s+cord\\s+(sarcoma|tumou?r)|scrotal\\s+(cancer|carcinoma))\\b",
+      "case_sensitive": false,
+      "matched_term": "C63 Other male genital",
+      "rationale": "Matches ICD-O C63",
+      "is_topography": true
+    },
+    {
+      "name": "Urinary Tract (C64-C68)",
+      "filter_ids": [
+        "0_0_0_12"
+      ],
+      "pattern": "\\b(C64[-\u2013]C68|urinary\\s+tract\\s+(cancer|carcinoma|tumou?r|malignanc(y|ies))|urothelial\\s+(cancer|carcinoma))\\b",
+      "case_sensitive": false,
+      "matched_term": "C64-C68 Urinary tract",
+      "rationale": "Matches ICD-O C64-C68 group and urothelial/urinary tract cancers",
+      "is_topography": true
+    },
+    {
+      "name": "Renal Pelvis (C65)",
+      "filter_ids": [
+        "0_0_0_12_1"
+      ],
+      "pattern": "\\b(C65(\\.9)?|renal\\s+pelvis\\s+(cancer|carcinoma|urothelial|tumou?r)|upper\\s+tract\\s+urothelial\\s+carcinoma|utuc)\\b",
+      "case_sensitive": false,
+      "matched_term": "C65 Renal pelvis",
+      "rationale": "Matches ICD-O C65 and renal pelvis / UTUC",
+      "is_topography": true
+    },
+    {
+      "name": "Ureter (C66)",
+      "filter_ids": [
+        "0_0_0_12_2"
+      ],
+      "pattern": "\\b(C66(\\.9)?|ureter(al|ic)?\\s+(cancer|carcinoma|urothelial|tumou?r))\\b",
+      "case_sensitive": false,
+      "matched_term": "C66 Ureter",
+      "rationale": "Matches ICD-O C66 and ureteral malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Other Urinary Organs (C68)",
+      "filter_ids": [
+        "0_0_0_12_4"
+      ],
+      "pattern": "\\b(C68(\\.[0-9])?|urethra(l)?\\s+(cancer|carcinoma|tumou?r)|paraurethral\\s+gland)\\b",
+      "case_sensitive": false,
+      "matched_term": "C68 Other urinary organs",
+      "rationale": "Matches ICD-O C68 and urethral malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Eye, Brain and CNS (C69-C72)",
+      "filter_ids": [
+        "0_0_0_13"
+      ],
+      "pattern": "\\b(C69[-\u2013]C72|central\\s+nervous\\s+system\\s+(cancer|tumou?r|malignanc(y|ies)|neoplasm)|cns\\s+(tumou?r|cancer|lymphoma|malignancy)|neuro[- ]?oncology)\\b",
+      "case_sensitive": false,
+      "matched_term": "C69-C72 Eye, brain and CNS",
+      "rationale": "Matches ICD-O C69-C72 group and CNS malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Eye and Adnexa (C69)",
+      "filter_ids": [
+        "0_0_0_13_0"
+      ],
+      "pattern": "\\b(C69(\\.[0-9])?|eye(\\s+and\\s+adnexa)?\\s+(cancer|tumou?r|melanoma|carcinoma)|uveal\\s+melanoma|ocular\\s+(melanoma|tumou?r|cancer)|retinoblastoma|choroidal\\s+melanoma|conjunctival\\s+(melanoma|carcinoma))\\b",
+      "case_sensitive": false,
+      "matched_term": "C69 Eye and adnexa",
+      "rationale": "Matches ICD-O C69, uveal melanoma, and retinoblastoma",
+      "is_topography": true
+    },
+    {
+      "name": "Meninges (C70)",
+      "filter_ids": [
+        "0_0_0_13_1"
+      ],
+      "pattern": "\\b(C70(\\.[0-9])?|meningioma|mening(es|eal)\\s+(tumou?r|cancer|sarcoma|neoplasm|carcinomatosis))\\b",
+      "case_sensitive": false,
+      "matched_term": "C70 Meninges",
+      "rationale": "Matches ICD-O C70 and meningioma",
+      "is_topography": true
+    },
+    {
+      "name": "Spinal Cord, Cranial Nerves & Other CNS (C72)",
+      "filter_ids": [
+        "0_0_0_13_3"
+      ],
+      "pattern": "\\b(C72(\\.[0-9])?|spinal\\s+cord\\s+(tumou?r|glioma|ependymoma|astrocytoma|cancer)|cauda\\s+equina\\s+tumou?r|optic\\s+nerve\\s+glioma|cranial\\s+nerve\\s+(tumou?r|schwannoma))\\b",
+      "case_sensitive": false,
+      "matched_term": "C72 Spinal cord and other CNS",
+      "rationale": "Matches ICD-O C72 and spinal cord / cranial nerve CNS tumours",
+      "is_topography": true
+    },
+    {
+      "name": "Thyroid and Other Endocrine Glands (C73-C75)",
+      "filter_ids": [
+        "0_0_0_14"
+      ],
+      "pattern": "\\b(C73[-\u2013]C75|endocrine\\s+(cancer|cancers|tumou?r|neoplasm|malignanc(y|ies))|multiple\\s+endocrine\\s+neoplasia)\\b",
+      "case_sensitive": false,
+      "matched_term": "C73-C75 Thyroid and endocrine",
+      "rationale": "Matches ICD-O C73-C75 group and endocrine malignancies",
+      "is_topography": true
+    },
+    {
+      "name": "Adrenal Gland (C74)",
+      "filter_ids": [
+        "0_0_0_14_1"
+      ],
+      "pattern": "\\b(C74(\\.[0-9])?|adrenocortical\\s+(carcinoma|cancer|tumou?r)|adrenal(\\s+gland)?\\s+(cancer|carcinoma|tumou?r|neoplasm)|ph[ae]ochromocytoma)\\b",
+      "case_sensitive": false,
+      "matched_term": "C74 Adrenal gland",
+      "rationale": "Matches ICD-O C74, adrenocortical carcinoma, and phaeochromocytoma",
+      "is_topography": true
+    },
+    {
+      "name": "Other Endocrine Glands (C75)",
+      "filter_ids": [
+        "0_0_0_14_2"
+      ],
+      "pattern": "\\b(C75(\\.[0-9])?|pituitary\\s+(adenoma|carcinoma|tumou?r)|parathyroid\\s+(carcinoma|cancer|tumou?r)|pineal\\s+(tumou?r|blastoma|parenchymal)|craniopharyngioma)\\b",
+      "case_sensitive": false,
+      "matched_term": "C75 Other endocrine glands",
+      "rationale": "Matches ICD-O C75 and pituitary/parathyroid/pineal neoplasms",
+      "is_topography": true
+    },
+    {
+      "name": "Other and Ill-Defined Sites (C76)",
+      "filter_ids": [
+        "0_0_0_15"
+      ],
+      "pattern": "\\b(C76(\\.[0-8])?|ill[- ]defined\\s+site(s)?\\s+(cancer|tumou?r|malignancy))\\b",
+      "case_sensitive": false,
+      "matched_term": "C76 Other and ill-defined sites",
+      "rationale": "Matches ICD-O C76 group",
+      "is_topography": true
+    },
+    {
+      "name": "Head, Face or Neck, NOS (C76.0)",
+      "filter_ids": [
+        "0_0_0_15_0"
+      ],
+      "pattern": "\\b(C76\\.0|head,?\\s+face\\s+(or|and)\\s+neck,?\\s*nos)\\b",
+      "case_sensitive": false,
+      "matched_term": "C76.0 Head, face or neck, nos",
+      "rationale": "Matches ICD-O C76.0",
+      "is_topography": true
+    },
+    {
+      "name": "Thorax, NOS (C76.1)",
+      "filter_ids": [
+        "0_0_0_15_1"
+      ],
+      "pattern": "\\b(C76\\.1|thorax,?\\s*nos|chest\\s+wall\\s+(tumou?r|cancer))\\b",
+      "case_sensitive": false,
+      "matched_term": "C76.1 Thorax, nos",
+      "rationale": "Matches ICD-O C76.1",
+      "is_topography": true
+    },
+    {
+      "name": "Abdomen, NOS (C76.2)",
+      "filter_ids": [
+        "0_0_0_15_2"
+      ],
+      "pattern": "\\b(C76\\.2|abdomen,?\\s*nos|intra[- ]abdominal\\s+(tumou?r|mass|malignancy))\\b",
+      "case_sensitive": false,
+      "matched_term": "C76.2 Abdomen, nos",
+      "rationale": "Matches ICD-O C76.2",
+      "is_topography": true
+    },
+    {
+      "name": "Pelvis, NOS (C76.3)",
+      "filter_ids": [
+        "0_0_0_15_3"
+      ],
+      "pattern": "\\b(C76\\.3|pelvis,?\\s*nos|pelvic\\s+(tumou?r|mass|malignancy))\\b",
+      "case_sensitive": false,
+      "matched_term": "C76.3 Pelvis, nos",
+      "rationale": "Matches ICD-O C76.3",
+      "is_topography": true
+    },
+    {
+      "name": "Upper Limb, NOS (C76.4)",
+      "filter_ids": [
+        "0_0_0_15_4"
+      ],
+      "pattern": "\\b(C76\\.4|upper\\s+limb,?\\s*nos)\\b",
+      "case_sensitive": false,
+      "matched_term": "C76.4 Upper limb, nos",
+      "rationale": "Matches ICD-O C76.4",
+      "is_topography": true
+    },
+    {
+      "name": "Lower Limb, NOS (C76.5)",
+      "filter_ids": [
+        "0_0_0_15_5"
+      ],
+      "pattern": "\\b(C76\\.5|lower\\s+limb,?\\s*nos)\\b",
+      "case_sensitive": false,
+      "matched_term": "C76.5 Lower limb, nos",
+      "rationale": "Matches ICD-O C76.5",
+      "is_topography": true
+    },
+    {
+      "name": "Other Ill-Defined Sites (C76.7)",
+      "filter_ids": [
+        "0_0_0_15_6"
+      ],
+      "pattern": "\\b(C76\\.7|other\\s+ill[- ]defined\\s+sites)\\b",
+      "case_sensitive": false,
+      "matched_term": "C76.7 Other ill-defined sites",
+      "rationale": "Matches ICD-O C76.7",
+      "is_topography": true
+    },
+    {
+      "name": "Overlapping Ill-Defined Sites (C76.8)",
+      "filter_ids": [
+        "0_0_0_15_7"
+      ],
+      "pattern": "\\b(C76\\.8|overlapping\\s+lesion\\s+of\\s+ill[- ]defined\\s+sites)\\b",
+      "case_sensitive": false,
+      "matched_term": "C76.8 Overlapping ill-defined sites",
+      "rationale": "Matches ICD-O C76.8",
+      "is_topography": true
+    },
+    {
+      "name": "Lymph Nodes Head/Face/Neck (C77.0)",
+      "filter_ids": [
+        "0_0_0_16_0"
+      ],
+      "pattern": "\\b(C77\\.0|(cervical|neck)\\s+lymph\\s+node\\s+(metastas[ei]s|lymphoma|involvement))\\b",
+      "case_sensitive": false,
+      "matched_term": "C77.0 Lymph nodes head/neck",
+      "rationale": "Matches ICD-O C77.0",
+      "is_topography": true
+    },
+    {
+      "name": "Intrathoracic Lymph Nodes (C77.1)",
+      "filter_ids": [
+        "0_0_0_16_1"
+      ],
+      "pattern": "\\b(C77\\.1|(mediastinal|hilar|intrathoracic)\\s+lymph\\s+node)\\b",
+      "case_sensitive": false,
+      "matched_term": "C77.1 Intrathoracic lymph nodes",
+      "rationale": "Matches ICD-O C77.1",
+      "is_topography": true
+    },
+    {
+      "name": "Intra-abdominal Lymph Nodes (C77.2)",
+      "filter_ids": [
+        "0_0_0_16_2"
+      ],
+      "pattern": "\\b(C77\\.2|(intra[- ]abdominal|mesenteric|para[- ]aortic|retroperitoneal)\\s+lymph\\s+node)\\b",
+      "case_sensitive": false,
+      "matched_term": "C77.2 Intra-abdominal lymph nodes",
+      "rationale": "Matches ICD-O C77.2",
+      "is_topography": true
+    },
+    {
+      "name": "Lymph Nodes Axilla or Arm (C77.3)",
+      "filter_ids": [
+        "0_0_0_16_3"
+      ],
+      "pattern": "\\b(C77\\.3|axillary\\s+lymph\\s+node(s)?)\\b",
+      "case_sensitive": false,
+      "matched_term": "C77.3 Lymph nodes axilla/arm",
+      "rationale": "Matches ICD-O C77.3",
+      "is_topography": true
+    },
+    {
+      "name": "Lymph Nodes Inguinal or Leg (C77.4)",
+      "filter_ids": [
+        "0_0_0_16_4"
+      ],
+      "pattern": "\\b(C77\\.4|(inguinal|groin|femoral)\\s+lymph\\s+node(s)?)\\b",
+      "case_sensitive": false,
+      "matched_term": "C77.4 Lymph nodes inguinal/leg",
+      "rationale": "Matches ICD-O C77.4",
+      "is_topography": true
+    },
+    {
+      "name": "Pelvic Lymph Nodes (C77.5)",
+      "filter_ids": [
+        "0_0_0_16_5"
+      ],
+      "pattern": "\\b(C77\\.5|pelvic\\s+lymph\\s+node(s)?)\\b",
+      "case_sensitive": false,
+      "matched_term": "C77.5 Pelvic lymph nodes",
+      "rationale": "Matches ICD-O C77.5",
+      "is_topography": true
+    },
+    {
+      "name": "Lymph Nodes Multiple Regions (C77.8)",
+      "filter_ids": [
+        "0_0_0_16_6"
+      ],
+      "pattern": "\\b(C77\\.8|lymph\\s+nodes\\s+of\\s+multiple\\s+regions)\\b",
+      "case_sensitive": false,
+      "matched_term": "C77.8 Lymph nodes multiple regions",
+      "rationale": "Matches ICD-O C77.8",
+      "is_topography": true
+    },
+    {
+      "name": "Lymph Node, NOS (C77.9)",
+      "filter_ids": [
+        "0_0_0_16_7"
+      ],
+      "pattern": "\\b(C77\\.9|lymphoma|hodgkin|non[- ]hodgkin|lymph\\s+node(s)?[^.!?\\n]{0,15}(cancer|tumou?r|metastas[ei]s|nos))\\b",
+      "case_sensitive": false,
+      "matched_term": "C77.9 Lymph node, nos",
+      "rationale": "Matches ICD-O C77.9 and lymphomas",
+      "is_topography": true
+    },
+    {
+      "name": "Unknown Primary Site (C80)",
+      "filter_ids": [
+        "0_0_0_17"
+      ],
+      "pattern": "\\b(C80(\\.9)?|cancer\\s+of\\s+unknown\\s+primary|unknown\\s+primary\\s+(site|tumou?r|cancer|carcinoma)|cup\\s+(syndrome|cancer))\\b",
+      "case_sensitive": false,
+      "matched_term": "C80 Unknown primary site",
+      "rationale": "Matches ICD-O C80 group and cancer of unknown primary (CUP)",
+      "is_topography": true
+    },
+    {
+      "name": "Unknown Primary Site, NOS (C80.9)",
+      "filter_ids": [
+        "0_0_0_17_0"
+      ],
+      "pattern": "\\b(C80\\.9|cancer\\s+of\\s+unknown\\s+primary|unknown\\s+primary\\s+(site|tumou?r|cancer|carcinoma))\\b",
+      "case_sensitive": false,
+      "matched_term": "C80.9 Unknown primary site",
+      "rationale": "Matches ICD-O C80.9 and cancer of unknown primary",
+      "is_topography": true
     }
   ],
   "histology_rules": [
     {
-      "name": "Adenomas and Adenocarcinomas",
+      "name": "Neoplasms, NOS (800)",
       "filter_ids": [
-        "0_0_1_5"
+        "0_0_1_0"
       ],
-      "pattern": "\\b(adenocarcinoma|adenoma)\\b",
-      "matched_term": "Adenocarcinoma",
-      "rationale": "Top-level ICD-O-3 morphological family: 814-838 Adenomas and adenocarcinomas",
+      "pattern": "\\b(800\\d/\\d|neoplasms?,?\\s*nos|malignant\\s+neoplasms?,?\\s*nos|spindle\\s+cell\\s+tumou?rs?|clear\\s+cell\\s+tumou?rs?)\\b",
+      "case_sensitive": false,
+      "matched_term": "800 Neoplasms, NOS",
+      "rationale": "Top-level ICD-O-3 morphological family: 800 Neoplasms, NOS (intentionally requires NOS or specific 800x/x code)",
       "is_histology": true
     },
     {
-      "name": "Squamous Cell Neoplasms",
+      "name": "Epithelial Neoplasms, NOS (801-804)",
+      "filter_ids": [
+        "0_0_1_1"
+      ],
+      "pattern": "\\b(80[1-4]\\d/\\d|801[-\u2013]804|epithelial\\s+neoplasms?|carcinomas?,?\\s*nos|undifferentiated\\s+carcinomas?|anaplastic\\s+carcinomas?|small\\s+cell\\s+carcinomas?|large\\s+cell\\s+carcinomas?|neuroendocrine\\s+carcinomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "801-804 Epithelial neoplasms, NOS",
+      "rationale": "Top-level ICD-O-3 morphological family: 801-804 Epithelial neoplasms, NOS",
+      "is_histology": true
+    },
+    {
+      "name": "Squamous Cell Neoplasms (805-808)",
       "filter_ids": [
         "0_0_1_2"
       ],
-      "pattern": "\\bsquamous(\\s+cell)?(\\s+carcinoma)?\\b",
-      "matched_term": "Squamous cell carcinoma",
+      "pattern": "\\b(80[5-8]\\d/\\d|805[-\u2013]808|squamous(\\s+cell)?[^.!?\\n]{0,20}(carcinomas?|neoplasms?|papillomas?|cancers?|tumou?rs?)|squamous(\\s+cell)?)\\b",
+      "case_sensitive": false,
+      "matched_term": "805-808 Squamous cell neoplasms",
       "rationale": "Top-level ICD-O-3 morphological family: 805-808 Squamous cell neoplasms",
       "is_histology": true
     },
     {
-      "name": "Nevi and Melanomas",
-      "filter_ids": [
-        "0_0_1_15"
-      ],
-      "pattern": "\\bmelanoma\\b",
-      "matched_term": "Melanoma",
-      "rationale": "Top-level ICD-O-3 morphological family: 872-879 Nevi and melanomas",
-      "is_histology": true
-    },
-    {
-      "name": "Gliomas",
-      "filter_ids": [
-        "0_0_1_35"
-      ],
-      "pattern": "\\b(?i:glioma|glioblastoma|astrocytoma|oligodendroglioma|medulloblastoma|ependymoma)\\b|(?:(?<=[\\s,.:;(\\[])|^)(?<!\\d)(?<!\\d\\s)(MB|EPN)(?=[\\s,.:;)\\]?!]|$)",
-      "case_sensitive": true,
-      "matched_term": "Glioma",
-      "rationale": "Top-level ICD-O-3 morphological family: 938-948 Gliomas (including Medulloblastoma and Ependymoma)",
-      "is_histology": true
-    },
-    {
-      "name": "Ductal and Lobular Neoplasms",
-      "filter_ids": [
-        "0_0_1_9"
-      ],
-      "pattern": "\\b(ductal|lobular)(\\s+carcinoma)?\\b",
-      "matched_term": "Ductal and lobular carcinoma",
-      "rationale": "Top-level ICD-O-3 morphological family: 850-854 Ductal and lobular neoplasms",
-      "is_histology": true
-    },
-    {
-      "name": "Leukemias",
-      "filter_ids": [
-        "0_0_1_45"
-      ],
-      "pattern": "\\bleuk[ae]emia\\b",
-      "matched_term": "Leukaemia",
-      "rationale": "Top-level ICD-O-3 morphological family: 980-994 Leukemias",
-      "is_histology": true
-    },
-    {
-      "name": "Hodgkin and Non-Hodgkin Lymphomas",
-      "filter_ids": [
-        "0_0_1_40"
-      ],
-      "pattern": "\\blymphoma\\b",
-      "matched_term": "Lymphoma",
-      "rationale": "Top-level ICD-O-3 morphological family: 959-972 Hodgkin and non-Hodgkin lymphomas",
-      "is_histology": true
-    },
-    {
-      "name": "Mesothelial Neoplasms",
-      "filter_ids": [
-        "0_0_1_24"
-      ],
-      "pattern": "\\bmesothelioma\\b",
-      "matched_term": "Mesothelioma",
-      "rationale": "Top-level ICD-O-3 morphological family: 905 Mesothelial neoplasms",
-      "is_histology": true
-    },
-    {
-      "name": "Soft Tissue Tumors and Sarcomas",
-      "filter_ids": [
-        "0_0_1_16"
-      ],
-      "pattern": "\\bsarcoma\\b",
-      "matched_term": "Sarcoma",
-      "rationale": "Top-level ICD-O-3 morphological family: 880 Soft tissue tumors and sarcomas, NOS",
-      "is_histology": true
-    },
-    {
-      "name": "Complex Epithelial / Neuroendocrine Neoplasms",
-      "filter_ids": [
-        "0_0_1_11"
-      ],
-      "pattern": "\\b(neuroendocrine|carcinoid)\\b",
-      "matched_term": "Neuroendocrine / Carcinoid",
-      "rationale": "Top-level ICD-O-3 morphological family: 856-857 Complex epithelial neoplasms",
-      "is_histology": true
-    },
-    {
-      "name": "Basal Cell Neoplasms",
+      "name": "Basal Cell Neoplasms (809-811)",
       "filter_ids": [
         "0_0_1_3"
       ],
-      "pattern": "\\b(basal\\s+cell|bcc\\b)\\b",
-      "matched_term": "Basal cell neoplasms",
+      "pattern": "\\b(809\\d/\\d|81[01]\\d/\\d|809[-\u2013]811|basal\\s+cell\\s+(carcinomas?|neoplasms?|tumou?rs?|papillomas?)|basosquamous\\s+carcinomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "809-811 Basal cell neoplasms",
       "rationale": "Top-level ICD-O-3 morphological family: 809-811 Basal cell neoplasms",
       "is_histology": true
     },
     {
-      "name": "Transitional Cell Papillomas and Carcinomas",
+      "name": "Transitional Cell Papillomas and Carcinomas (812-813)",
       "filter_ids": [
         "0_0_1_4"
       ],
-      "pattern": "\\b(transitional\\s+cell|urothelial)\\b",
-      "matched_term": "Transitional cell / Urothelial",
+      "pattern": "\\b(81[23]\\d/\\d|812[-\u2013]813|transitional\\s+cell\\s+(papillomas?|carcinomas?)|urothelial\\s+(papillomas?|carcinomas?))\\b",
+      "case_sensitive": false,
+      "matched_term": "812-813 Transitional cell papillomas and carcinomas",
       "rationale": "Top-level ICD-O-3 morphological family: 812-813 Transitional cell papillomas and carcinomas",
       "is_histology": true
     },
     {
-      "name": "Germ Cell Neoplasms",
+      "name": "Adenomas and Adenocarcinomas (814-838)",
+      "filter_ids": [
+        "0_0_1_5"
+      ],
+      "pattern": "\\b(81[4-9]\\d/\\d|82\\d\\d/\\d|83[0-8]\\d/\\d|814[-\u2013]838|adenocarcinomas?|adenomas?|cholangiocarcinomas?|hepatocellular\\s+carcinomas?|renal\\s+cell\\s+carcinomas?|clear\\s+cell[^.!?\\n]{0,20}(carcinomas?|cancers?|tumou?rs?))\\b",
+      "case_sensitive": false,
+      "matched_term": "814-838 Adenomas and adenocarcinomas",
+      "rationale": "Top-level ICD-O-3 morphological family: 814-838 Adenomas and adenocarcinomas",
+      "is_histology": true
+    },
+    {
+      "name": "Adnexal and Skin Appendage Neoplasms (839-842)",
+      "filter_ids": [
+        "0_0_1_6"
+      ],
+      "pattern": "\\b(839\\d/\\d|84[0-2]\\d/\\d|839[-\u2013]842|(adnexal|skin\\s+appendage)(\\s+and\\s+skin\\s+appendage)?\\s+neoplasms?|sweat\\s+gland\\s+(carcinomas?|adenomas?|tumou?rs?)|sebaceous\\s+(carcinomas?|adenomas?)|pilomatrixomas?|eccrine\\s+(porocarcinomas?|spiradenomas?)|apocrine\\s+carcinomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "839-842 Adnexal and skin appendage neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 839-842 Adnexal and skin appendage neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Mucoepidermoid Neoplasms (843)",
+      "filter_ids": [
+        "0_0_1_7"
+      ],
+      "pattern": "\\b(843\\d/\\d|mucoepidermoid\\s+(carcinomas?|tumou?rs?|neoplasms?))\\b",
+      "case_sensitive": false,
+      "matched_term": "843 Mucoepidermoid neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 843 Mucoepidermoid neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Cystic, Mucinous and Serous Neoplasms (844-849)",
+      "filter_ids": [
+        "0_0_1_8"
+      ],
+      "pattern": "\\b(84[4-9]\\d/\\d|844[-\u2013]849|(cystic|mucinous|serous)(,\\s*mucinous)?(\\s+and\\s+serous)?\\s+neoplasms?|cystadenocarcinomas?|cystadenomas?|mucinous[^.!?\\n]{0,20}(adenocarcinomas?|carcinomas?|cancers?|tumou?rs?)|serous[^.!?\\n]{0,20}(carcinomas?|adenocarcinomas?|cystadenocarcinomas?|cancers?|tumou?rs?)|signet\\s+ring\\s+cell\\s+carcinomas?|pseudomyxoma\\s+peritonei)\\b",
+      "case_sensitive": false,
+      "matched_term": "844-849 Cystic, mucinous and serous neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 844-849 Cystic, mucinous and serous neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Ductal and Lobular Neoplasms (850-854)",
+      "filter_ids": [
+        "0_0_1_9"
+      ],
+      "pattern": "\\b(85[0-4]\\d/\\d|850[-\u2013]854|(ductal|lobular)(\\s+and\\s+lobular)?\\s+(neoplasms?|carcinomas?)|(ductal|lobular)[^.!?\\n]{0,20}(carcinomas?|cancers?|tumou?rs?)|dcis|lcis|paget('?s)?\\s+disease)\\b",
+      "case_sensitive": false,
+      "matched_term": "850-854 Ductal and lobular neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 850-854 Ductal and lobular neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Acinar Cell Neoplasms (855)",
+      "filter_ids": [
+        "0_0_1_10"
+      ],
+      "pattern": "\\b(855\\d/\\d|acinar\\s+cell\\s+(carcinomas?|adenocarcinomas?|tumou?rs?|neoplasms?)|acinic\\s+cell\\s+carcinomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "855 Acinar cell neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 855 Acinar cell neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Complex Epithelial Neoplasms (856-857)",
+      "filter_ids": [
+        "0_0_1_11"
+      ],
+      "pattern": "\\b(85[67]\\d/\\d|856[-\u2013]857|complex\\s+epithelial\\s+neoplasms?|adenosquamous\\s+carcinomas?|carcinomas?\\s+with\\s+metaplasia|metaplastic\\s+carcinomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "856-857 Complex epithelial neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 856-857 Complex epithelial neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Thymic Epithelial Neoplasms (858)",
+      "filter_ids": [
+        "0_0_1_12"
+      ],
+      "pattern": "\\b(858\\d/\\d|thymomas?|thymic\\s+(carcinomas?|epithelial\\s+(tumou?rs?|neoplasms?)))\\b",
+      "case_sensitive": false,
+      "matched_term": "858 Thymic epithelial neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 858 Thymic epithelial neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Specialized Gonadal Neoplasms (859-867)",
+      "filter_ids": [
+        "0_0_1_13"
+      ],
+      "pattern": "\\b(859\\d/\\d|86[0-7]\\d/\\d|859[-\u2013]867|specialized\\s+gonadal\\s+neoplasms?|granulosa\\s+cell\\s+tumou?rs?|sertoli[- ]leydig\\s+cell\\s+tumou?rs?|thecomas?|leydig\\s+cell\\s+tumou?rs?|sex\\s+cord[- ]stromal\\s+tumou?rs?)\\b",
+      "case_sensitive": false,
+      "matched_term": "859-867 Specialized gonadal neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 859-867 Specialized gonadal neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Paragangliomas and Glomus Tumors (868-871)",
+      "filter_ids": [
+        "0_0_1_14"
+      ],
+      "pattern": "\\b(86[89]\\d/\\d|87[01]\\d/\\d|868[-\u2013]871|paragangliomas?|ph[ae]ochromocytomas?|glomus\\s+tumou?rs?|glomangiosarcomas?|chemodectomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "868-871 Paragangliomas and glomus tumors",
+      "rationale": "Top-level ICD-O-3 morphological family: 868-871 Paragangliomas and glomus tumors",
+      "is_histology": true
+    },
+    {
+      "name": "Nevi and Melanomas (872-879)",
+      "filter_ids": [
+        "0_0_1_15"
+      ],
+      "pattern": "\\b(87[2-9]\\d/\\d|872[-\u2013]879|melanomas?|nevi|nevus|naevus|naevi|spitz\\s+n[ae]v(us|i))\\b",
+      "case_sensitive": false,
+      "matched_term": "872-879 Nevi and melanomas",
+      "rationale": "Top-level ICD-O-3 morphological family: 872-879 Nevi and melanomas",
+      "is_histology": true
+    },
+    {
+      "name": "Soft Tissue Tumors and Sarcomas, NOS (880)",
+      "filter_ids": [
+        "0_0_1_16"
+      ],
+      "pattern": "\\b(880\\d/\\d|soft[- ]tissue\\s+(tumou?rs?|sarcomas?)(\\s+and\\s+sarcomas?)?|sarcomas?,?\\s*nos|spindle\\s+cell\\s+sarcomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "880 Soft tissue tumors and sarcomas, NOS",
+      "rationale": "Top-level ICD-O-3 morphological family: 880 Soft tissue tumors and sarcomas, NOS",
+      "is_histology": true
+    },
+    {
+      "name": "Fibromatous Neoplasms (881-883)",
+      "filter_ids": [
+        "0_0_1_17"
+      ],
+      "pattern": "\\b(88[1-3]\\d/\\d|881[-\u2013]883|fibromatous\\s+neoplasms?|fibrosarcomas?|dermatofibrosarcoma\\s+protuberans|dfsp|desmoid\\s+(tumou?rs?|fibromatosis)|fibromas?|malignant\\s+fibrous\\s+histiocytomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "881-883 Fibromatous neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 881-883 Fibromatous neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Myxomatous Neoplasms (884)",
+      "filter_ids": [
+        "0_0_1_18"
+      ],
+      "pattern": "\\b(884\\d/\\d|myxomatous\\s+neoplasms?|myxosarcomas?|myxomas?|angiomyxomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "884 Myxomatous neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 884 Myxomatous neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Lipomatous Neoplasms (885-888)",
+      "filter_ids": [
+        "0_0_1_19"
+      ],
+      "pattern": "\\b(88[5-8]\\d/\\d|885[-\u2013]888|lipomatous\\s+neoplasms?|liposarcomas?|lipomas?|hibernomas?|angiomyolipomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "885-888 Lipomatous neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 885-888 Lipomatous neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Myomatous Neoplasms (889-892)",
+      "filter_ids": [
+        "0_0_1_20"
+      ],
+      "pattern": "\\b(889\\d/\\d|89[0-2]\\d/\\d|889[-\u2013]892|myomatous\\s+neoplasms?|leiomyosarcomas?|leiomyomas?|rhabdomyosarcomas?|rhabdomyomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "889-892 Myomatous neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 889-892 Myomatous neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Complex Mixed and Stromal Neoplasms (893-899)",
+      "filter_ids": [
+        "0_0_1_21"
+      ],
+      "pattern": "\\b(89[3-9]\\d/\\d|893[-\u2013]899|(complex\\s+)?mixed\\s+and\\s+stromal\\s+neoplasms?|carcinosarcomas?|gastrointestinal\\s+stromal\\s+tumou?rs?|gist|endometrial\\s+stromal\\s+sarcomas?|mullerian\\s+mixed\\s+tumou?rs?|wilms('?s)?\\s+tumou?rs?|nephroblastomas?|hepatoblastomas?|mesenchymomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "893-899 Complex mixed and stromal neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 893-899 Complex mixed and stromal neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Fibroepithelial Neoplasms (900-903)",
+      "filter_ids": [
+        "0_0_1_22"
+      ],
+      "pattern": "\\b(90[0-3]\\d/\\d|900[-\u2013]903|fibroepithelial\\s+neoplasms?|phyllodes\\s+tumou?rs?|fibroadenomas?|brenner\\s+tumou?rs?|adenofibromas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "900-903 Fibroepithelial neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 900-903 Fibroepithelial neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Synovial-like Neoplasms (904)",
+      "filter_ids": [
+        "0_0_1_23"
+      ],
+      "pattern": "\\b(904\\d/\\d|synovial[- ]like\\s+neoplasms?|synovial\\s+sarcomas?|clear\\s+cell\\s+sarcomas?|epithelioid\\s+sarcomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "904 Synovial-like neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 904 Synovial-like neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Mesothelial Neoplasms (905)",
+      "filter_ids": [
+        "0_0_1_24"
+      ],
+      "pattern": "\\b(905\\d/\\d|mesothelial\\s+neoplasms?|mesotheliomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "905 Mesothelial neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 905 Mesothelial neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Germ Cell Neoplasms (906-909)",
       "filter_ids": [
         "0_0_1_25"
       ],
-      "pattern": "\\b(germ\\s+cell|seminoma|teratoma|yolk\\s+sac\\s+tumou?r)\\b",
-      "matched_term": "Germ cell neoplasms",
+      "pattern": "\\b(90[6-9]\\d/\\d|906[-\u2013]909|germ\\s+cell\\s+(neoplasms?|tumou?rs?)|seminomas?|dysgerminomas?|teratomas?|yolk\\s+sac\\s+tumou?rs?|embryonal\\s+carcinomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "906-909 Germ cell neoplasms",
       "rationale": "Top-level ICD-O-3 morphological family: 906-909 Germ cell neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Trophoblastic Neoplasms (910)",
+      "filter_ids": [
+        "0_0_1_26"
+      ],
+      "pattern": "\\b(910\\d/\\d|trophoblastic\\s+(neoplasms?|tumou?rs?|disease)|choriocarcinomas?|hydatidiform\\s+moles?|gestational\\s+trophoblastic\\s+(neoplasia|tumou?rs?)|placental\\s+site\\s+trophoblastic\\s+tumou?rs?)\\b",
+      "case_sensitive": false,
+      "matched_term": "910 Trophoblastic neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 910 Trophoblastic neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Mesonephromas (911)",
+      "filter_ids": [
+        "0_0_1_27"
+      ],
+      "pattern": "\\b(911\\d/\\d|mesonephromas?|mesonephric\\s+(adenocarcinomas?|carcinomas?|tumou?rs?))\\b",
+      "case_sensitive": false,
+      "matched_term": "911 Mesonephromas",
+      "rationale": "Top-level ICD-O-3 morphological family: 911 Mesonephromas",
+      "is_histology": true
+    },
+    {
+      "name": "Blood Vessel Tumors (912-916)",
+      "filter_ids": [
+        "0_0_1_28"
+      ],
+      "pattern": "\\b(91[2-6]\\d/\\d|912[-\u2013]916|blood\\s+vessel\\s+tumou?rs?|angiosarcomas?|hemangiosarcomas?|kaposi('?s)?\\s+sarcomas?|hemangioblastomas?|hemangiopericytomas?|hemangioendotheliomas?|hemangiomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "912-916 Blood vessel tumors",
+      "rationale": "Top-level ICD-O-3 morphological family: 912-916 Blood vessel tumors",
+      "is_histology": true
+    },
+    {
+      "name": "Lymphatic Vessel Tumors (917)",
+      "filter_ids": [
+        "0_0_1_29"
+      ],
+      "pattern": "\\b(917\\d/\\d|lymphatic\\s+vessel\\s+tumou?rs?|lymphangiosarcomas?|lymphangiomas?|lymphangiomyomatosis)\\b",
+      "case_sensitive": false,
+      "matched_term": "917 Lymphatic vessel tumors",
+      "rationale": "Top-level ICD-O-3 morphological family: 917 Lymphatic vessel tumors",
+      "is_histology": true
+    },
+    {
+      "name": "Osseous and Chondromatous Neoplasms (918-924)",
+      "filter_ids": [
+        "0_0_1_30"
+      ],
+      "pattern": "\\b(91[89]\\d/\\d|92[0-4]\\d/\\d|918[-\u2013]924|(osseous|chondromatous)(\\s+and\\s+chondromatous)?\\s+neoplasms?|osteosarcomas?|osteogenic\\s+sarcomas?|chondrosarcomas?|osteochondromas?|chondroblastomas?|osteoblastomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "918-924 Osseous and chondromatous neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 918-924 Osseous and chondromatous neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Giant Cell Tumors (925)",
+      "filter_ids": [
+        "0_0_1_31"
+      ],
+      "pattern": "\\b(925\\d/\\d|giant\\s+cell\\s+tumou?rs?(\\s+of\\s+bone)?|tenosynovial\\s+giant\\s+cell\\s+tumou?rs?)\\b",
+      "case_sensitive": false,
+      "matched_term": "925 Giant cell tumors",
+      "rationale": "Top-level ICD-O-3 morphological family: 925 Giant cell tumors",
+      "is_histology": true
+    },
+    {
+      "name": "Miscellaneous Bone Tumors (926)",
+      "filter_ids": [
+        "0_0_1_32"
+      ],
+      "pattern": "\\b(926\\d/\\d|ewing('?s)?\\s+sarcomas?|adamantinomas?\\s+of\\s+long\\s+bones)\\b",
+      "case_sensitive": false,
+      "matched_term": "926 Miscellaneous bone tumors",
+      "rationale": "Top-level ICD-O-3 morphological family: 926 Miscellaneous bone tumors (intentionally requires Ewing sarcoma / adamantinoma / 926x/x rather than generic 'miscellaneous bone tumors')",
+      "is_histology": true
+    },
+    {
+      "name": "Odontogenic Tumors (927-934)",
+      "filter_ids": [
+        "0_0_1_33"
+      ],
+      "pattern": "\\b(92[7-9]\\d/\\d|93[0-4]\\d/\\d|927[-\u2013]934|ameloblastomas?|odontogenic\\s+(carcinomas?|tumou?rs?|sarcomas?|myxomas?)|odontomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "927-934 Odontogenic tumors",
+      "rationale": "Top-level ICD-O-3 morphological family: 927-934 Odontogenic tumors",
+      "is_histology": true
+    },
+    {
+      "name": "Miscellaneous Tumors (935-937)",
+      "filter_ids": [
+        "0_0_1_34"
+      ],
+      "pattern": "\\b(93[5-7]\\d/\\d|935[-\u2013]937|craniopharyngiomas?|chordomas?|pinealomas?|pineoblastomas?|parachordomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "935-937 Miscellaneous tumors",
+      "rationale": "Top-level ICD-O-3 morphological family: 935-937 Miscellaneous tumors (intentionally requires specific entities rather than generic 'miscellaneous tumors')",
+      "is_histology": true
+    },
+    {
+      "name": "Gliomas (938-948)",
+      "filter_ids": [
+        "0_0_1_35"
+      ],
+      "pattern": "\\b(93[89]\\d/\\d|94[0-8]\\d/\\d|938[-\u2013]948|gliomas?|glioblastomas?|gbm|astrocytomas?|oligodendrogliomas?|ependymomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "938-948 Gliomas",
+      "rationale": "Top-level ICD-O-3 morphological family: 938-948 Gliomas",
+      "is_histology": true
+    },
+    {
+      "name": "Neuroepitheliomatous Neoplasms (949-952)",
+      "filter_ids": [
+        "0_0_1_36"
+      ],
+      "pattern": "\\b(949\\d/\\d|95[0-2]\\d/\\d|949[-\u2013]952|neuroepitheliomatous\\s+neoplasms?|neuroblastomas?|retinoblastomas?|medulloblastomas?|ganglioneuroblastomas?|olfactory\\s+neuroblastomas?|esthesioneuroblastomas?|pnet)\\b",
+      "case_sensitive": false,
+      "matched_term": "949-952 Neuroepitheliomatous neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 949-952 Neuroepitheliomatous neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Meningiomas (953)",
+      "filter_ids": [
+        "0_0_1_37"
+      ],
+      "pattern": "\\b(953\\d/\\d|meningiomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "953 Meningiomas",
+      "rationale": "Top-level ICD-O-3 morphological family: 953 Meningiomas",
+      "is_histology": true
+    },
+    {
+      "name": "Nerve Sheath Tumors (954-957)",
+      "filter_ids": [
+        "0_0_1_38"
+      ],
+      "pattern": "\\b(95[4-7]\\d/\\d|954[-\u2013]957|(peripheral\\s+)?nerve\\s+sheath\\s+tumou?rs?|schwannomas?|neurilemomas?|neurofibromas?|mpnst)\\b",
+      "case_sensitive": false,
+      "matched_term": "954-957 Nerve sheath tumors",
+      "rationale": "Top-level ICD-O-3 morphological family: 954-957 Nerve sheath tumors",
+      "is_histology": true
+    },
+    {
+      "name": "Granular Cell Tumors and Alveolar Soft Part Sarcomas (958)",
+      "filter_ids": [
+        "0_0_1_39"
+      ],
+      "pattern": "\\b(958\\d/\\d|alveolar\\s+soft\\s+part\\s+sarcomas?|asps|granular\\s+cell\\s+tumou?rs?)\\b",
+      "case_sensitive": false,
+      "matched_term": "958 Granular cell tumors and ASPS",
+      "rationale": "Top-level ICD-O-3 morphological family: 958 Granular cell tumors and alveolar soft part sarcomas",
+      "is_histology": true
+    },
+    {
+      "name": "Hodgkin and Non-Hodgkin Lymphomas (959-972)",
+      "filter_ids": [
+        "0_0_1_40"
+      ],
+      "pattern": "\\b(959\\d/\\d|96\\d\\d/\\d|97[0-2]\\d/\\d|959[-\u2013]972|lymphomas?|hodgkin('?s)?|non[- ]?hodgkin('?s)?|dlbcl|nhl)\\b",
+      "case_sensitive": false,
+      "matched_term": "959-972 Hodgkin and non-Hodgkin lymphomas",
+      "rationale": "Top-level ICD-O-3 morphological family: 959-972 Hodgkin and non-Hodgkin lymphomas",
+      "is_histology": true
+    },
+    {
+      "name": "Plasma Cell Neoplasms (973)",
+      "filter_ids": [
+        "0_0_1_41"
+      ],
+      "pattern": "\\b(973\\d/\\d|multiple\\s+myelomas?|plasma\\s+cell\\s+(myelomas?|neoplasms?|leuka?emias?)|plasmacytomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "973 Plasma cell neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 973 Plasma cell neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Mast Cell Neoplasms (974)",
+      "filter_ids": [
+        "0_0_1_42"
+      ],
+      "pattern": "\\b(974\\d/\\d|mastocytosis|mast\\s+cell\\s+(sarcomas?|leuka?emias?|neoplasms?)|mastocytomas?)\\b",
+      "case_sensitive": false,
+      "matched_term": "974 Mast cell neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 974 Mast cell neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Neoplasms of Histiocytes and Accessory Lymphoid Cells (975)",
+      "filter_ids": [
+        "0_0_1_43"
+      ],
+      "pattern": "\\b(975\\d/\\d|neoplasms?\\s+of\\s+histiocytes|langerhans\\s+cell\\s+histiocytosis|histiocytic\\s+sarcomas?|follicular\\s+dendritic\\s+cell\\s+sarcomas?|erdheim[- ]chester)\\b",
+      "case_sensitive": false,
+      "matched_term": "975 Neoplasms of histiocytes",
+      "rationale": "Top-level ICD-O-3 morphological family: 975 Neoplasms of histiocytes and accessory lymphoid cells",
+      "is_histology": true
+    },
+    {
+      "name": "Immunoproliferative Diseases (976)",
+      "filter_ids": [
+        "0_0_1_44"
+      ],
+      "pattern": "\\b(976\\d/\\d|waldenstr[o\u00f6]m('?s)?\\s+macroglobulin[ae]mia|immunoproliferative\\s+diseases?|heavy\\s+chain\\s+diseases?|monoclonal\\s+gammopath(y|ies))\\b",
+      "case_sensitive": false,
+      "matched_term": "976 Immunoproliferative diseases",
+      "rationale": "Top-level ICD-O-3 morphological family: 976 Immunoproliferative diseases",
+      "is_histology": true
+    },
+    {
+      "name": "Leukemias (980-994)",
+      "filter_ids": [
+        "0_0_1_45"
+      ],
+      "pattern": "\\b(98\\d\\d/\\d|99[0-4]\\d/\\d|980[-\u2013]994|leuka?emias?)\\b",
+      "case_sensitive": false,
+      "matched_term": "980-994 Leukemias",
+      "rationale": "Top-level ICD-O-3 morphological family: 980-994 Leukemias",
+      "is_histology": true
+    },
+    {
+      "name": "Myeloproliferative Neoplasms (995-996)",
+      "filter_ids": [
+        "0_0_1_46"
+      ],
+      "pattern": "\\b(99[56]\\d/\\d|995[-\u2013]996|myeloproliferative\\s+(neoplasms?|disorders?)|polycythemia\\s+vera|essential\\s+thrombocythemia|primary\\s+myelofibrosis)\\b",
+      "case_sensitive": false,
+      "matched_term": "995-996 Myeloproliferative neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 995-996 Myeloproliferative neoplasms",
+      "is_histology": true
+    },
+    {
+      "name": "Other Hematological Neoplasms (997)",
+      "filter_ids": [
+        "0_0_1_47"
+      ],
+      "pattern": "\\b(997\\d/\\d|lymphoproliferative\\s+(disorders?|diseases?)|post[- ]transplant\\s+lymphoproliferative|ptld)\\b",
+      "case_sensitive": false,
+      "matched_term": "997 Other hematological neoplasms",
+      "rationale": "Top-level ICD-O-3 morphological family: 997 Other hematological neoplasms (intentionally requires specific entities rather than generic 'other hematological neoplasms')",
+      "is_histology": true
+    },
+    {
+      "name": "Myelodysplastic Syndromes (998-999)",
+      "filter_ids": [
+        "0_0_1_48"
+      ],
+      "pattern": "\\b(99[89]\\d/\\d|998[-\u2013]999|myelodysplastic\\s+(syndromes?|neoplasms?)|refractory\\s+an[ae]mias?|chronic\\s+myelomonocytic\\s+leuka?emias?|cmml)\\b",
+      "case_sensitive": false,
+      "matched_term": "998-999 Myelodysplastic syndromes",
+      "rationale": "Top-level ICD-O-3 morphological family: 998-999 Myelodysplastic syndromes",
+      "is_histology": true
+    },
+    {
+      "name": "Leukemia Acronyms (980-994)",
+      "filter_ids": [
+        "0_0_1_45"
+      ],
+      "pattern": "\\b(AML|ALL|CML|CLL)\\b",
+      "case_sensitive": true,
+      "matched_term": "980-994 Leukemias",
+      "rationale": "Case-sensitive leukemia acronyms",
+      "is_histology": true
+    },
+    {
+      "name": "MDS Acronym (998-999)",
+      "filter_ids": [
+        "0_0_1_48"
+      ],
+      "pattern": "\\bMDS\\b",
+      "case_sensitive": true,
+      "matched_term": "998-999 Myelodysplastic syndromes",
+      "rationale": "Case-sensitive MDS acronym",
       "is_histology": true
     }
   ],
@@ -1271,6 +3027,195 @@
       "rationale": "Detected analytical spectroscopy, mass spectrometry (LC-MS, MALDI-TOF), or NMR spectroscopy",
       "parent_id": "0_2_4",
       "case_sensitive": true
+    },
+    {
+      "name": "Biobank Samples",
+      "filter_id": "0_2_0",
+      "pattern": "\\b(biobank(\\s+samples?)?|biospecimen(s)?|tissue\\s+bank|sample\\s+repository)\\b",
+      "matched_term": "Biobank Samples",
+      "rationale": "Matches biobank and biospecimen collections"
+    },
+    {
+      "name": "Material type (Biobank)",
+      "filter_id": "0_2_0_0",
+      "pattern": "\\b(material\\s+type|biospecimen\\s+type|sample\\s+material)\\b",
+      "matched_term": "Material type",
+      "rationale": "Matches biobank material type designations",
+      "parent_id": "0_2_0"
+    },
+    {
+      "name": "State (Biobank)",
+      "filter_id": "0_2_0_1",
+      "pattern": "\\b(sample\\s+state|disease\\s+state|tissue\\s+state|malignant\\s+vs\\.?\\s+normal)\\b",
+      "matched_term": "State",
+      "rationale": "Matches biobank sample state designations without false-positiving on generic 'state'",
+      "parent_id": "0_2_0"
+    },
+    {
+      "name": "Model (In Vitro)",
+      "filter_id": "0_2_1_0",
+      "pattern": "\\b(in\\s+vitro\\s+model(s)?|cellular\\s+model(s)?|3d\\s+culture\\s+model(s)?)\\b",
+      "matched_term": "Model",
+      "rationale": "Matches in vitro model designations without matching generic 'model'",
+      "parent_id": "0_2_1"
+    },
+    {
+      "name": "Cell Source (In Vitro)",
+      "filter_id": "0_2_1_1",
+      "pattern": "\\b(cell\\s+source|cell\\s+line\\s+origin|primary\\s+cell\\s+source)\\b",
+      "matched_term": "Cell Source",
+      "rationale": "Matches in vitro cell source designations",
+      "parent_id": "0_2_1"
+    },
+    {
+      "name": "Treatment (In Vitro)",
+      "filter_id": "0_2_1_2",
+      "pattern": "\\b(in\\s+vitro\\s+treatment(s)?|drug\\s+screen(ing)?|cell\\s+treatment(s)?)\\b",
+      "matched_term": "Treatment",
+      "rationale": "Matches in vitro treatment studies",
+      "parent_id": "0_2_1"
+    },
+    {
+      "name": "Organism (Model Organism)",
+      "filter_id": "0_2_2_0",
+      "pattern": "\\b(model\\s+organism(s)?|animal\\s+model(s)?)\\b",
+      "matched_term": "Organism",
+      "rationale": "Matches model organism designations",
+      "parent_id": "0_2_2"
+    },
+    {
+      "name": "Organism preparation",
+      "filter_id": "0_2_2_1",
+      "pattern": "\\b(organism\\s+preparation|xenograft\\s+model|transgenic\\s+model|knockout\\s+model)\\b",
+      "matched_term": "Organism preparation",
+      "rationale": "Matches model organism preparation",
+      "parent_id": "0_2_2"
+    },
+    {
+      "name": "Biopsy & Lab Results (Model Organism)",
+      "filter_id": "0_2_2_2",
+      "pattern": "\\b((animal|mouse|murine|preclinical)\\s+(biopsy|lab\\s+results?|histopathology))\\b",
+      "matched_term": "Biopsy & Lab Results",
+      "rationale": "Matches model organism biopsy and lab results",
+      "parent_id": "0_2_2"
+    },
+    {
+      "name": "Longitudinal Follow up (Model Organism)",
+      "filter_id": "0_2_2_3",
+      "pattern": "\\b((animal|mouse|murine|preclinical)\\s+longitudinal\\s+follow[- ]?up)\\b",
+      "matched_term": "Longitudinal Follow up",
+      "rationale": "Matches model organism longitudinal follow-up",
+      "parent_id": "0_2_2"
+    },
+    {
+      "name": "Treatments (Model Organism)",
+      "filter_id": "0_2_2_4",
+      "pattern": "\\b((animal|mouse|murine|preclinical)\\s+treatments?)\\b",
+      "matched_term": "Treatments",
+      "rationale": "Matches model organism treatments",
+      "parent_id": "0_2_2"
+    },
+    {
+      "name": "Patient study",
+      "filter_id": "0_2_3",
+      "pattern": "\\b(patient\\s+(study|cohort|registry)|clinical\\s+cohort|observational\\s+study)\\b",
+      "matched_term": "Patient study",
+      "rationale": "Matches clinical patient studies and cohorts"
+    },
+    {
+      "name": "Background (Patient study)",
+      "filter_id": "0_2_3_0",
+      "pattern": "\\b(patient\\s+background|baseline\\s+demographics|patient\\s+characteristics)\\b",
+      "matched_term": "Background",
+      "rationale": "Matches patient study background characteristics",
+      "parent_id": "0_2_3"
+    },
+    {
+      "name": "Demographic",
+      "filter_id": "0_2_3_0_2",
+      "pattern": "\\b(demographics?|age\\s+and\\s+sex|ethnicity|socioeconomic\\s+status|patient\\s+age\\s+distribution)\\b",
+      "matched_term": "Demographic",
+      "rationale": "Matches demographic data in patient studies",
+      "parent_id": "0_2_3_0"
+    },
+    {
+      "name": "Biopsy Reports and Lab Results (Patient study)",
+      "filter_id": "0_2_3_1",
+      "pattern": "\\b(biopsy\\s+reports?|pathology\\s+reports?|lab(oratory)?\\s+results?|clinical\\s+chemistry)\\b",
+      "matched_term": "Biopsy Reports and Lab Results",
+      "rationale": "Matches clinical biopsy reports and lab results",
+      "parent_id": "0_2_3"
+    },
+    {
+      "name": "Longitudinal Follow up (Patient study)",
+      "filter_id": "0_2_3_2",
+      "pattern": "\\b(longitudinal\\s+follow[- ]?up|follow[- ]?up\\s+data|longitudinal\\s+clinical\\s+data)\\b",
+      "matched_term": "Longitudinal Follow up",
+      "rationale": "Matches longitudinal clinical follow-up",
+      "parent_id": "0_2_3"
+    },
+    {
+      "name": "Treatments (Patient study)",
+      "filter_id": "0_2_3_3",
+      "pattern": "\\b(clinical\\s+treatments?|treatment\\s+regimens?|therapy\\s+data|chemotherapy\\s+and\\s+radiotherapy)\\b",
+      "matched_term": "Treatments",
+      "rationale": "Matches clinical treatment records",
+      "parent_id": "0_2_3"
+    },
+    {
+      "name": "Clinical Trial",
+      "filter_id": "0_2_3_4",
+      "pattern": "\\b(clinical\\s+trials?|randomi[sz]ed\\s+controlled\\s+trial|rct\\b|interventional\\s+trial)\\b",
+      "matched_term": "Clinical Trial",
+      "rationale": "Matches clinical trial datasets",
+      "parent_id": "0_2_3"
+    },
+    {
+      "name": "Techniques",
+      "filter_id": "0_2_4",
+      "pattern": "\\b(experimental\\s+techniques?|analytical\\s+techniques?|assay\\s+techniques?)\\b",
+      "matched_term": "Techniques",
+      "rationale": "Matches experimental and analytical techniques"
+    },
+    {
+      "name": "Imaging Data",
+      "filter_id": "0_2_4_2",
+      "pattern": "\\b(imaging\\s+data|medical\\s+imaging|radiology\\s+images?|dicom\\s+images?|histopathology\\s+images?|whole[- ]slide\\s+imaging)\\b",
+      "matched_term": "Imaging Data",
+      "rationale": "Matches medical and biological imaging datasets",
+      "parent_id": "0_2_4"
+    },
+    {
+      "name": "Multi-omic Data",
+      "filter_id": "0_2_4_4",
+      "pattern": "\\b(multi[- ]?omics?(\\s+data)?|multiomic(s)?|pan[- ]?omics?)\\b",
+      "matched_term": "Multi-omic Data",
+      "rationale": "Matches multi-omic datasets",
+      "parent_id": "0_2_4"
+    },
+    {
+      "name": "Biological molecules (eg DNA)",
+      "filter_id": "0_2_4_4_0",
+      "pattern": "\\b(biological\\s+molecules?|nucleic\\s+acids?|dna\\s+and\\s+rna)\\b",
+      "matched_term": "Biological molecules (eg DNA)",
+      "rationale": "Matches biological molecules in multi-omics",
+      "parent_id": "0_2_4_4"
+    },
+    {
+      "name": "Source (Multi-omic)",
+      "filter_id": "0_2_4_4_1",
+      "pattern": "\\b(sample\\s+source|tumou?r\\s+vs\\.?\\s+normal|matched\\s+normal|sequencing\\s+source)\\b",
+      "matched_term": "Source",
+      "rationale": "Matches multi-omic sample source",
+      "parent_id": "0_2_4_4"
+    },
+    {
+      "name": "Spatial resolution",
+      "filter_id": "0_2_4_4_2",
+      "pattern": "\\b(spatial\\s+resolution|single[- ]cell\\s+vs\\.?\\s+bulk)\\b",
+      "matched_term": "Spatial resolution",
+      "rationale": "Matches spatial resolution designations",
+      "parent_id": "0_2_4_4"
     }
   ],
   "parent_category_rules": [],

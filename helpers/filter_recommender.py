@@ -38,31 +38,13 @@ def load_filter_rules(rules_path: Optional[str] = None) -> Dict[str, Any]:
     """
     global _RULES_CACHE, _RULES_CACHE_MTIME, _RULES_CACHE_PATH
 
-    candidate_paths = []
-    if rules_path:
-        candidate_paths.append(rules_path)
-    else:
-        # Standard search locations
-        base_dir = os.path.dirname(os.path.abspath(__file__))
-        candidate_paths.extend([
-            os.path.join(base_dir, "filter_rules.json"),
-            os.path.join(base_dir, "..", "filter_rules.json"),
-            os.path.join(base_dir, "helpers", "filter_rules.json"),
-            os.path.join(os.getcwd(), "filter_rules.json"),
-            os.path.join(os.getcwd(), "basic", "basic_backend", "helpers", "filter_rules.json"),
-            os.path.join(os.getcwd(), "basic", "basic_backend", "filter_rules.json"),
-        ])
+    resolved_path = rules_path or os.path.join(
+        os.path.dirname(os.path.abspath(__file__)),
+        "filter_rules.json",
+    )
 
-    resolved_path = None
-    for p in candidate_paths:
-        if os.path.isfile(p):
-            resolved_path = p
-            break
-
-    if not resolved_path:
-        raise FileNotFoundError(
-            f"Could not locate 'filter_rules.json'. Searched candidate paths: {candidate_paths}"
-        )
+    if not os.path.isfile(resolved_path):
+        raise FileNotFoundError(f"Could not locate 'filter_rules.json' at {resolved_path}")
 
     # If already cached and rules file has not changed on disk, return cache
     if rules_path is None and _RULES_CACHE is not None and _RULES_CACHE_PATH == resolved_path:
@@ -617,13 +599,44 @@ class FilterRecommender:
             except Exception:
                 pass
 
-        # 7. PAN-CANCER FALLBACK TRIGGER
-        # If no specific cancer type (topography, histology, or cross-referenced term) was detected in metadata,
-        # automatically trigger Pan Cancer (0_0_5) so every dataset receives an applicable cancer classification.
+        # 7. PAN-CANCER LOGIC & FALLBACK TRIGGER
+        # - Keep/add Pan Cancer (0_0_5) if >= 4 distinct topography groups (0_0_0_X) matched (e.g. a cohort listing 8 common cancers),
+        #   or if explicit pan-cancer / multi-cancer phrasing appears.
+        # - Otherwise, if 1-3 specific cancer sites matched without explicit pan-cancer phrasing, suppress incidental 0_0_5.
+        # - If no specific cancer type was detected at all, fall back to Pan Cancer (0_0_5).
+        distinct_topo_groups = {
+            "_".join(fid.split("_")[:4])
+            for fid in recommended_filters
+            if fid.startswith("0_0_0_") and len(fid.split("_")) >= 4
+        }
+        has_explicit_pan_cancer = bool(
+            re.search(
+                r"\b(pan[- ]?cancer|pancancer|multi[- ]?cancer|across\s+(\d+|multiple|diverse|all)\s+(cancer|tumou?r)\s*types?)\b",
+                raw_text,
+                re.IGNORECASE,
+            )
+        )
         has_specific_cancer = any(
             fid.startswith('0_0') and fid not in ('0_0', '0_0_5')
             for fid in recommended_filters
         )
+        if len(distinct_topo_groups) >= 4 and '0_0_5' not in recommended_filters and '0_0_5' not in rejected_set:
+            recommended_filters['0_0_5'] = self._to_filter_dict(
+                '0_0_5',
+                default_label='Pan Cancer',
+                evidence={
+                    "sourceField": "summary.abstract",
+                    "snippet": f"Matched {len(distinct_topo_groups)} distinct cancer topography groups.",
+                    "expandedSnippet": f"Matched {len(distinct_topo_groups)} distinct cancer topography groups.",
+                    "matchedTerm": "Pan Cancer",
+                    "instancesInMetadata": len(distinct_topo_groups),
+                    "ruleRationale": "Triggered automatically because 4 or more distinct cancer topography groups were identified",
+                    "allInstances": [],
+                },
+                is_derived=False,
+            )
+        elif has_specific_cancer and '0_0_5' in recommended_filters and len(distinct_topo_groups) < 4 and not has_explicit_pan_cancer:
+            recommended_filters.pop('0_0_5', None)
         if not has_specific_cancer and '0_0_5' not in recommended_filters and '0_0_5' not in rejected_set:
             has_existing_cancer = any(
                 (isinstance(f, dict) and str(f.get('id', '')).startswith('0_0') and str(f.get('id', '')) not in ('0_0', '0_0_5')) or

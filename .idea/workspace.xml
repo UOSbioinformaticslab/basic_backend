@@ -4,16 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e401d040-c62c-484d-a698-f02b5402e582" name="Changes" comment="moving the filters">
+    <list default="true" id="e401d040-c62c-484d-a698-f02b5402e582" name="Changes" comment="correcting a bug whereby users had to be team admin to upload tools and publications rather than team member">
+      <change afterPath="$PROJECT_DIR$/helpers/data_type_taxonomy.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/helpers/histology_taxonomy.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/copy_sqlite_to_pg.py" beforeDir="false" afterPath="$PROJECT_DIR$/copy_sqlite_to_pg.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/migrate_db.py" beforeDir="false" afterPath="$PROJECT_DIR$/migrate_db.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/migrate_is_admin_postgres.py" beforeDir="false" afterPath="$PROJECT_DIR$/migrate_is_admin_postgres.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/migrate_postgres.py" beforeDir="false" afterPath="$PROJECT_DIR$/migrate_postgres.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/restore_sqlite_from_pg.py" beforeDir="false" afterPath="$PROJECT_DIR$/restore_sqlite_from_pg.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/seed_db.py" beforeDir="false" afterPath="$PROJECT_DIR$/seed_db.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/seed_pg.py" beforeDir="false" afterPath="$PROJECT_DIR$/seed_pg.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test_db.py" beforeDir="false" afterPath="$PROJECT_DIR$/test_db.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/filter_rules.json" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/helpers/filter_recommender.py" beforeDir="false" afterPath="$PROJECT_DIR$/helpers/filter_recommender.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/helpers/filter_rules.json" beforeDir="false" afterPath="$PROJECT_DIR$/helpers/filter_rules.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/routers/datasets.py" beforeDir="false" afterPath="$PROJECT_DIR$/routers/datasets.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -73,7 +71,8 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;dev&quot;,
+    &quot;SHELLCHECK.PATH&quot;: &quot;I do mind&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;ai&quot;,
     &quot;last_opened_file_path&quot;: &quot;/Users/sarahwooller/Sussex/CRUK/website/basic/basic_backend&quot;
   }
 }</component>
@@ -173,7 +172,15 @@
       <option name="project" value="LOCAL" />
       <updated>1790612830536</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="correcting a bug whereby users had to be team admin to upload tools and publications rather than team member">
+      <option name="closed" value="true" />
+      <created>1796128899262</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1796128899263</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -197,6 +204,7 @@
     <MESSAGE value="improve the pending invitations" />
     <MESSAGE value="sort out change passwords" />
     <MESSAGE value="moving the filters" />
-    <option name="LAST_COMMIT_MESSAGE" value="moving the filters" />
+    <MESSAGE value="correcting a bug whereby users had to be team admin to upload tools and publications rather than team member" />
+    <option name="LAST_COMMIT_MESSAGE" value="correcting a bug whereby users had to be team admin to upload tools and publications rather than team member" />
   </component>
 </project>

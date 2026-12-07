@@ -766,3 +766,33 @@ def recommend_dataset_filters(
     }
 
 
+@router.get("/filter-rules/coverage")
+def get_filter_rules_coverage():
+    """
+    Returns ICD-O topography coverage across all 18 groups and 124 Cxx codes,
+    along with the matching regex rule definitions from helpers/filter_rules.json.
+    """
+    from helpers.audit_topography_coverage import build_topography_coverage
+    return build_topography_coverage()
+
+
+@router.get("/filter-rules/histology-coverage")
+def get_histology_rules_coverage():
+    """
+    Returns ICD-O histology coverage across all 49 morphology groups,
+    along with the matching regex rule definitions from helpers/filter_rules.json.
+    """
+    from helpers.audit_topography_coverage import build_histology_coverage
+    return build_histology_coverage()
+
+
+@router.get("/filter-rules/data-type-coverage")
+def get_data_type_rules_coverage():
+    """
+    Returns Data Type coverage across all 127 data type filters (0_2_*),
+    along with the matching regex rule definitions from helpers/filter_rules.json.
+    """
+    from helpers.audit_topography_coverage import build_data_type_coverage
+    return build_data_type_coverage()
+
+
