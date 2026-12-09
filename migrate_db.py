@@ -85,6 +85,13 @@ def sync_postgres_sequences():
         except Exception as e:
             print(f"⚠️ PostgreSQL sandbox team migration warning: {e}")
 
+        try:
+            with engine.begin() as conn:
+                conn.execute(text("ALTER TABLE publication_has_dataset ADD COLUMN IF NOT EXISTS link_type VARCHAR NOT NULL DEFAULT 'USING';"))
+                conn.execute(text("UPDATE publication_has_dataset SET link_type = 'USING' WHERE link_type IS NULL;"))
+        except Exception as e:
+            print(f"⚠️ PostgreSQL publication_has_dataset.link_type migration warning: {e}")
+
 def migrate():
     sync_postgres_sequences()
 
@@ -134,6 +141,13 @@ def migrate():
         cursor.execute("SELECT user_id FROM user_teams WHERE user_id = ? AND team_id = ?", (uid, sandbox_id))
         if not cursor.fetchone():
             cursor.execute("INSERT INTO user_teams (user_id, team_id, is_team_admin) VALUES (?, ?, 0)", (uid, sandbox_id))
+
+    # Migrate publication_has_dataset table for link_type
+    cursor.execute("PRAGMA table_info(publication_has_dataset)")
+    phd_cols = [c[1] for c in cursor.fetchall()]
+    if phd_cols and "link_type" not in phd_cols:
+        cursor.execute("ALTER TABLE publication_has_dataset ADD COLUMN link_type VARCHAR NOT NULL DEFAULT 'USING'")
+        print("Added link_type column to publication_has_dataset table.")
 
     conn.commit()
     conn.close()

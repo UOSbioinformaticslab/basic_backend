@@ -37,7 +37,11 @@ def build_dataset_response(db_dataset: models.Dataset, use_draft: bool = False) 
                 "status": p.status
             })
 
-    # Build linked publications list
+    # Build linked publications list with link_type
+    link_type_map = {
+        lnk.publication_id: (lnk.link_type or models.PublicationHasDataset.LINK_TYPE_USING)
+        for lnk in (getattr(db_dataset, 'publication_links', None) or [])
+    }
     publications_list = []
     if getattr(db_dataset, 'publications', None):
         for pub in db_dataset.publications:
@@ -48,7 +52,8 @@ def build_dataset_response(db_dataset: models.Dataset, use_draft: bool = False) 
                 "paper_doi": pub.paper_doi,
                 "journal_name": pub.journal_name,
                 "url": pub.url,
-                "authors": pub.authors or []
+                "authors": pub.authors or [],
+                "link_type": link_type_map.get(pub.id, models.PublicationHasDataset.LINK_TYPE_USING),
             })
 
     # Build linked tools list
@@ -88,7 +93,13 @@ def list_all_datasets(db: Session = Depends(database.get_db)):
     Publicly accessible route to view all ACTIVE datasets.
     Does NOT require a JWT token.
     """
-    active_datasets = db.query(models.Dataset).filter(models.Dataset.active == True).all()
+    active_datasets = db.query(models.Dataset).options(
+        selectinload(models.Dataset.projects),
+        selectinload(models.Dataset.publications),
+        selectinload(models.Dataset.publication_links),
+        selectinload(models.Dataset.tools),
+        selectinload(models.Dataset.team)
+    ).filter(models.Dataset.active == True).all()
     return [build_dataset_response(ds) for ds in active_datasets]
 
 
@@ -231,6 +242,7 @@ def get_public_dataset(
     query = db.query(models.Dataset).options(
         selectinload(models.Dataset.projects),
         selectinload(models.Dataset.publications),
+        selectinload(models.Dataset.publication_links),
         selectinload(models.Dataset.tools),
         selectinload(models.Dataset.team)
     )
@@ -300,16 +312,34 @@ def save_metadata_progress(
                 db.add(models.ToolHasDataset(tool_id=tid, dataset_id=db_dataset.id))
 
         # Synchronize linked publications if provided
-        if dataset_in.publication_ids is not None:
+        if dataset_in.publication_links is not None:
+            seen_pubs = set()
+            for plink in dataset_in.publication_links:
+                if plink.publication_id not in seen_pubs:
+                    seen_pubs.add(plink.publication_id)
+                    db.add(models.PublicationHasDataset(
+                        publication_id=plink.publication_id,
+                        dataset_id=db_dataset.id,
+                        link_type=plink.link_type or models.PublicationHasDataset.LINK_TYPE_USING
+                    ))
+        elif dataset_in.publication_ids is not None:
             for pub_id in dataset_in.publication_ids:
-                db.add(models.PublicationHasDataset(publication_id=pub_id, dataset_id=db_dataset.id))
+                db.add(models.PublicationHasDataset(
+                    publication_id=pub_id,
+                    dataset_id=db_dataset.id,
+                    link_type=models.PublicationHasDataset.LINK_TYPE_USING
+                ))
 
+        db.flush()
+        crud.sync_dataset_publication_metadata(db, db_dataset)
+        crud.sync_dataset_tool_metadata(db, db_dataset)
         db.commit()
 
         # Reload with relationships
         db_dataset = db.query(models.Dataset).options(
             selectinload(models.Dataset.projects),
             selectinload(models.Dataset.publications),
+            selectinload(models.Dataset.publication_links),
             selectinload(models.Dataset.tools),
             selectinload(models.Dataset.team)
         ).filter(models.Dataset.id == db_dataset.id).first()
@@ -385,17 +415,40 @@ def update_metadata_progress(
                 db.add(models.ToolHasDataset(tool_id=tid, dataset_id=db_dataset.id))
 
         # Synchronize linked publications if provided
-        if dataset_in.publication_ids is not None:
+        if dataset_in.publication_links is not None:
+            db.query(models.PublicationHasDataset).filter(models.PublicationHasDataset.dataset_id == db_dataset.id).delete()
+            seen_pubs = set()
+            for plink in dataset_in.publication_links:
+                if plink.publication_id not in seen_pubs:
+                    seen_pubs.add(plink.publication_id)
+                    db.add(models.PublicationHasDataset(
+                        publication_id=plink.publication_id,
+                        dataset_id=db_dataset.id,
+                        link_type=plink.link_type or models.PublicationHasDataset.LINK_TYPE_USING
+                    ))
+        elif dataset_in.publication_ids is not None:
+            existing_links = db.query(models.PublicationHasDataset).filter(
+                models.PublicationHasDataset.dataset_id == db_dataset.id
+            ).all()
+            existing_types = {lnk.publication_id: lnk.link_type for lnk in existing_links}
             db.query(models.PublicationHasDataset).filter(models.PublicationHasDataset.dataset_id == db_dataset.id).delete()
             for pub_id in dataset_in.publication_ids:
-                db.add(models.PublicationHasDataset(publication_id=pub_id, dataset_id=db_dataset.id))
+                db.add(models.PublicationHasDataset(
+                    publication_id=pub_id,
+                    dataset_id=db_dataset.id,
+                    link_type=existing_types.get(pub_id, models.PublicationHasDataset.LINK_TYPE_USING)
+                ))
 
+        db.flush()
+        crud.sync_dataset_publication_metadata(db, db_dataset)
+        crud.sync_dataset_tool_metadata(db, db_dataset)
         db.commit()
 
         # Reload with relationships
         db_dataset = db.query(models.Dataset).options(
             selectinload(models.Dataset.projects),
             selectinload(models.Dataset.publications),
+            selectinload(models.Dataset.publication_links),
             selectinload(models.Dataset.tools),
             selectinload(models.Dataset.team)
         ).filter(models.Dataset.id == db_dataset.id).first()
@@ -494,6 +547,9 @@ async def unlink_tool_from_dataset(
 
     try:
         db.delete(link)
+        db.flush()
+        if db_dataset:
+            crud.sync_dataset_tool_metadata(db, db_dataset)
         db.commit()
         return {"message": "Tool link successfully deleted"}
     except Exception as e:
@@ -522,6 +578,9 @@ async def unlink_publication_from_dataset(
 
     try:
         db.delete(link)
+        db.flush()
+        if db_dataset:
+            crud.sync_dataset_publication_metadata(db, db_dataset)
         db.commit()
         return {"message": "Publication link successfully deleted"}
     except Exception as e:

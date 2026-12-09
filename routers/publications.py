@@ -1,5 +1,5 @@
-from fastapi import APIRouter, Depends, HTTPException
-from typing import List
+from fastapi import APIRouter, Body, Depends, HTTPException
+from typing import List, Optional
 from sqlalchemy.orm import Session, selectinload
 import httpx
 import schemas
@@ -47,7 +47,17 @@ def delete_publication(
     enforce_non_sandbox(db, db_publication.team_id, "Deleting publications")
 
     try:
+        linked_dataset_ids = [
+            row[0] for row in db.query(models.PublicationHasDataset.dataset_id)
+            .filter(models.PublicationHasDataset.publication_id == publication_id)
+            .all()
+        ]
         db.delete(db_publication)
+        db.flush()
+        for ds_id in linked_dataset_ids:
+            ds = crud.get_dataset(db, dataset_id=ds_id)
+            if ds:
+                crud.sync_dataset_publication_metadata(db, ds)
         db.commit()
         return {"message": "Publication successfully deleted"}
     except Exception as e:
@@ -138,6 +148,17 @@ def update_publication_endpoint(
 
     try:
         updated_pub = crud.update_publication(db=db, db_pub=db_pub, pub_in=pub_in)
+        if pub_in.paper_doi is not None or pub_in.url is not None:
+            linked_dataset_ids = [
+                row[0] for row in db.query(models.PublicationHasDataset.dataset_id)
+                .filter(models.PublicationHasDataset.publication_id == publication_id)
+                .all()
+            ]
+            for ds_id in linked_dataset_ids:
+                ds = crud.get_dataset(db, dataset_id=ds_id)
+                if ds:
+                    crud.sync_dataset_publication_metadata(db, ds)
+            db.commit()
         return updated_pub
     except Exception as e:
         db.rollback()
@@ -183,6 +204,7 @@ def read_publication(
 def link_publication_to_dataset(
         publication_id: int,
         dataset_id: int,
+        link_req: Optional[schemas.PublicationDatasetLinkRequest] = Body(default=None),
         db: Session = Depends(get_db),
         current_user: models.User = Depends(get_current_user)
 ):
@@ -211,13 +233,27 @@ def link_publication_to_dataset(
         db.commit()
         db.refresh(pub)
 
+    requested_link_type = link_req.link_type if link_req else models.PublicationHasDataset.LINK_TYPE_USING
+
     existing_link = crud.get_publication_dataset_link(db, publication_id, dataset_id)
     if existing_link:
-        print("link already existed")
+        if link_req and existing_link.link_type != requested_link_type:
+            existing_link.link_type = requested_link_type
+            crud.sync_dataset_publication_metadata(db, dataset)
+            db.commit()
+            db.refresh(existing_link)
+        else:
+            crud.sync_dataset_publication_metadata(db, dataset)
+            db.commit()
         return existing_link
 
     try:
-        new_link = crud.create_publication_dataset_link(db, publication_id, dataset_id)
+        new_link = crud.create_publication_dataset_link(
+            db, publication_id, dataset_id, link_type=requested_link_type
+        )
+        crud.sync_dataset_publication_metadata(db, dataset)
+        db.commit()
+        db.refresh(new_link)
         return new_link
     except Exception as e:
         db.rollback()

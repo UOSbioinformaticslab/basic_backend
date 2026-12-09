@@ -96,7 +96,8 @@ class Dataset(Base):
     team = relationship("Team", back_populates="datasets")
     project_datasets = relationship("ProjectDataset", back_populates="dataset")
     projects = relationship("Project", secondary="project_datasets", primaryjoin="Dataset.id==ProjectDataset.dataset_id", secondaryjoin="Project.id==ProjectDataset.project_id", viewonly=True)
-    publications = relationship("Publication", secondary="publication_has_dataset", back_populates="datasets")
+    publications = relationship("Publication", secondary="publication_has_dataset", back_populates="datasets", overlaps="publication_links,dataset_links")
+    publication_links = relationship("PublicationHasDataset", back_populates="dataset", cascade="all, delete-orphan", overlaps="publications,datasets")
     tools = relationship("Tool", secondary="tool_has_dataset", back_populates="datasets")
 
     @property
@@ -198,15 +199,25 @@ class Publication(Base):
     abstract = Column(String)
     url = Column(String)
     team_id = Column(Integer, ForeignKey("teams.id"))
-    datasets = relationship("Dataset", secondary="publication_has_dataset", back_populates="publications")
+    datasets = relationship("Dataset", secondary="publication_has_dataset", back_populates="publications", overlaps="publication_links,dataset_links")
+    dataset_links = relationship("PublicationHasDataset", back_populates="publication", cascade="all, delete-orphan", overlaps="publications,datasets")
     projects = relationship("Project", secondary="publication_has_project", back_populates="publications")
     tools = relationship("Tool", secondary="publication_has_tool", back_populates="publications")
 
 class PublicationHasDataset(Base):
     __tablename__ = "publication_has_dataset"
 
+    LINK_TYPE_USING = "USING"
+    LINK_TYPE_ABOUT = "ABOUT"
+    LINK_TYPE_UNKNOWN = "UNKNOWN"
+    VALID_LINK_TYPES = (LINK_TYPE_USING, LINK_TYPE_ABOUT, LINK_TYPE_UNKNOWN)
+
     publication_id = Column(Integer, ForeignKey("publications.id", ondelete="CASCADE"), primary_key=True)
     dataset_id = Column(Integer, ForeignKey("datasets.id", ondelete="CASCADE"), primary_key=True)
+    link_type = Column(String, nullable=False, default=LINK_TYPE_USING, server_default=LINK_TYPE_USING)
+
+    publication = relationship("Publication", back_populates="dataset_links", overlaps="datasets,publications")
+    dataset = relationship("Dataset", back_populates="publication_links", overlaps="datasets,publications")
 
 class PublicationHasProject(Base):
     __tablename__ = "publication_has_project"

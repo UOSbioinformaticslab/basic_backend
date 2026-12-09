@@ -1,6 +1,12 @@
 from pydantic import BaseModel, EmailStr
-from typing import Optional, List, Dict, Any, Union
+from typing import Optional, List, Dict, Any, Union, Literal
 from datetime import datetime
+
+LinkTypeEnum = Literal["USING", "ABOUT", "UNKNOWN"]
+
+class PublicationLinkInput(BaseModel):
+    publication_id: int
+    link_type: LinkTypeEnum = "USING"
 
 class RecommendFiltersRequest(BaseModel):
     metadata: Optional[Any] = None
@@ -45,6 +51,7 @@ class DatasetBase(BaseModel):
     project_ids: Optional[List[int]] = None
     tool_ids: Optional[List[int]] = None
     publication_ids: Optional[List[int]] = None
+    publication_links: Optional[List[PublicationLinkInput]] = None
 
 
 class DatasetCreate(DatasetBase):
@@ -79,6 +86,7 @@ class PublicationSimpleResponse(BaseModel):
     journal_name: Optional[str] = None
     url: Optional[str] = None
     authors: Optional[List[Any]] = []
+    link_type: str = "USING"
 
     class Config:
         from_attributes = True
@@ -264,9 +272,9 @@ from typing import List, Dict, Any, Optional
 class PublicationBase(BaseModel):
     paper_title: str
     authors: List[Any] = []
-    year_of_publication: str
-    paper_doi: str
-    journal_name: str
+    year_of_publication: Optional[str] = None
+    paper_doi: Optional[str] = None
+    journal_name: Optional[str] = None
     abstract: Optional[str] = None
     url: Optional[str] = None
     team_id: int
@@ -297,6 +305,10 @@ class Publication(PublicationBase):
 class PublicationHasDatasetBase(BaseModel):
     publication_id: int
     dataset_id: int
+    link_type: LinkTypeEnum = "USING"
+
+class PublicationDatasetLinkRequest(BaseModel):
+    link_type: LinkTypeEnum = "USING"
 
 class PublicationHasDatasetCreate(PublicationHasDatasetBase):
     pass

@@ -144,8 +144,17 @@ def link_tool(
         )
 
     if entity_type == 'dataset':
-        link = models.ToolHasDataset(tool_id=tool_id, dataset_id=entity_id)
-        db.add(link)
+        dataset = crud.get_dataset(db, dataset_id=entity_id)
+        if not dataset:
+            raise HTTPException(status_code=404, detail="Dataset not found")
+        existing = db.query(models.ToolHasDataset).filter(
+            models.ToolHasDataset.tool_id == tool_id,
+            models.ToolHasDataset.dataset_id == entity_id
+        ).first()
+        if not existing:
+            db.add(models.ToolHasDataset(tool_id=tool_id, dataset_id=entity_id))
+        db.flush()
+        crud.sync_dataset_tool_metadata(db, dataset)
     elif entity_type == 'project':
         link = models.ToolHasProject(tool_id=tool_id, project_id=entity_id)
         db.add(link)
